@@ -55,13 +55,14 @@ Removed 0 unused modules.
 Cleaned up 0 empty switches.
 
 3.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
-Marked 4 switch rules as full_case in process $proc$rtl/adc_sample_ctrl.v:121$11 in module adc_sample_ctrl.
-Marked 5 switch rules as full_case in process $proc$rtl/adc_sample_ctrl.v:96$5 in module adc_sample_ctrl.
+Marked 12 switch rules as full_case in process $proc$rtl/adc_sample_ctrl.v:239$84 in module adc_sample_ctrl.
+Marked 2 switch rules as full_case in process $proc$rtl/adc_sample_ctrl.v:222$78 in module adc_sample_ctrl.
+Marked 6 switch rules as full_case in process $proc$rtl/adc_sample_ctrl.v:164$36 in module adc_sample_ctrl.
 Removed a total of 0 dead cases.
 
 3.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
 Removed 1 redundant assignment.
-Promoted 2 assignments to connections.
+Promoted 19 assignments to connections.
 
 3.2.4. Executing PROC_INIT pass (extract init attributes).
 
@@ -69,99 +70,193 @@ Promoted 2 assignments to connections.
 
 3.2.6. Executing PROC_ROM pass (convert switches to ROMs).
 Converted 0 switches.
-<suppressed ~15 debug messages>
+<suppressed ~27 debug messages>
 
 3.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
-Creating decoders for process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:121$11'.
-     1/17: $0\adc_start[0:0]
-     2/17: $0\conv_is_disc[0:0]
-     3/17: $0\ever_started[0:0]
-     4/17: $0\last_start_ch[0:0]
-     5/17: $0\cur_ch[0:0]
-     6/17: $0\rr_ptr[0:0]
-     7/17: $0\srv1[7:0]
-     8/17: $0\srv0[7:0]
-     9/17: $0\acc1[7:0]
-    10/17: $0\acc0[7:0]
-    11/17: $0\fsm_state[2:0]
-    12/17: $0\deliver_count[15:0]
-    13/17: $0\discard_count[15:0]
-    14/17: $0\adc_ch[0:0]
-    15/17: $0\rd_valid[0:0]
-    16/17: $0\rd_ch[0:0]
-    17/17: $0\rd_data[11:0]
-Creating decoders for process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:96$5'.
-     1/10: $5\pick_valid[0:0]
-     2/10: $5\pick_ch[0:0]
-     3/10: $4\pick_valid[0:0]
-     4/10: $4\pick_ch[0:0]
-     5/10: $3\pick_valid[0:0]
-     6/10: $3\pick_ch[0:0]
-     7/10: $2\pick_valid[0:0]
-     8/10: $2\pick_ch[0:0]
-     9/10: $1\pick_valid[0:0]
-    10/10: $1\pick_ch[0:0]
+Creating decoders for process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+     1/57: $4$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_EN[11:0]$143
+     2/57: $4$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_DATA[11:0]$142
+     3/57: $4$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_ADDR[1:0]$141
+     4/57: $4$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_EN[11:0]$146
+     5/57: $4$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_DATA[11:0]$145
+     6/57: $4$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_ADDR[1:0]$144
+     7/57: $3$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_EN[11:0]$139
+     8/57: $3$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_DATA[11:0]$138
+     9/57: $3$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_ADDR[1:0]$137
+    10/57: $3$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_EN[11:0]$136
+    11/57: $3$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_DATA[11:0]$135
+    12/57: $3$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_ADDR[1:0]$134
+    13/57: $2$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_EN[11:0]$122
+    14/57: $2$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_DATA[11:0]$121
+    15/57: $2$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_ADDR[1:0]$120
+    16/57: $2$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_EN[11:0]$119
+    17/57: $2$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_DATA[11:0]$118
+    18/57: $2$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_ADDR[1:0]$117
+    19/57: $1\i[31:0]
+    20/57: $1$memwr$\mem1$rtl/adc_sample_ctrl.v:267$9_EN[11:0]$106
+    21/57: $1$memwr$\mem0$rtl/adc_sample_ctrl.v:266$8_EN[11:0]$105
+    22/57: $1$memwr$\mem1$rtl/adc_sample_ctrl.v:267$7_EN[11:0]$104
+    23/57: $1$memwr$\mem0$rtl/adc_sample_ctrl.v:266$6_EN[11:0]$103
+    24/57: $1$memwr$\mem1$rtl/adc_sample_ctrl.v:267$5_EN[11:0]$102
+    25/57: $1$memwr$\mem0$rtl/adc_sample_ctrl.v:266$4_EN[11:0]$101
+    26/57: $1$memwr$\mem1$rtl/adc_sample_ctrl.v:267$3_EN[11:0]$100
+    27/57: $1$memwr$\mem0$rtl/adc_sample_ctrl.v:266$2_EN[11:0]$99
+    28/57: $0\adc_start[0:0]
+    29/57: $1$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_EN[11:0]$112
+    30/57: $1$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_DATA[11:0]$111
+    31/57: $1$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_ADDR[1:0]$110
+    32/57: $1$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_EN[11:0]$109
+    33/57: $1$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_DATA[11:0]$108
+    34/57: $1$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_ADDR[1:0]$107
+    35/57: $0\rr_ptr[0:0]
+    36/57: $0\run_cnt[1:0]
+    37/57: $0\run_ch[0:0]
+    38/57: $0\last_start_ch[0:0]
+    39/57: $0\ever_started[0:0]
+    40/57: $0\cur_ch[0:0]
+    41/57: $0\rd1p[2:0]
+    42/57: $0\wr1[2:0]
+    43/57: $0\rd0p[2:0]
+    44/57: $0\wr0[2:0]
+    45/57: $0\deliv1[2:0]
+    46/57: $0\deliv0[2:0]
+    47/57: $0\srv1[2:0]
+    48/57: $0\srv0[2:0]
+    49/57: $0\acc1[2:0]
+    50/57: $0\acc0[2:0]
+    51/57: $0\fsm_state[2:0]
+    52/57: $0\deliver_count[15:0]
+    53/57: $0\discard_count[15:0]
+    54/57: $0\adc_ch[0:0]
+    55/57: $0\rd_valid[0:0]
+    56/57: $0\rd_ch[0:0]
+    57/57: $0\rd_data[11:0]
+Creating decoders for process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:222$78'.
+     1/3: $2\load_sel[0:0]
+     2/3: $1\load_sel[0:0]
+     3/3: $1\load_en[0:0]
+Creating decoders for process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:164$36'.
+     1/12: $6\pick_valid[0:0]
+     2/12: $6\pick_ch[0:0]
+     3/12: $5\pick_valid[0:0]
+     4/12: $5\pick_ch[0:0]
+     5/12: $4\pick_valid[0:0]
+     6/12: $4\pick_ch[0:0]
+     7/12: $3\pick_valid[0:0]
+     8/12: $3\pick_ch[0:0]
+     9/12: $2\pick_ch[0:0]
+    10/12: $2\pick_valid[0:0]
+    11/12: $1\pick_ch[0:0]
+    12/12: $1\pick_valid[0:0]
 
 3.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
-No latch inferred for signal `\adc_sample_ctrl.\pick_ch' from process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:96$5'.
-No latch inferred for signal `\adc_sample_ctrl.\pick_valid' from process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:96$5'.
+No latch inferred for signal `\adc_sample_ctrl.\load_en' from process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:222$78'.
+No latch inferred for signal `\adc_sample_ctrl.\load_sel' from process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:222$78'.
+No latch inferred for signal `\adc_sample_ctrl.\pick_valid' from process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:164$36'.
+No latch inferred for signal `\adc_sample_ctrl.\pick_ch' from process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:164$36'.
 
 3.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
-Creating register for signal `\adc_sample_ctrl.\rd_data' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:121$11'.
-  created $dff cell `$procdff$279' with positive edge clock.
-Creating register for signal `\adc_sample_ctrl.\rd_ch' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:121$11'.
-  created $dff cell `$procdff$280' with positive edge clock.
-Creating register for signal `\adc_sample_ctrl.\rd_valid' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:121$11'.
-  created $dff cell `$procdff$281' with positive edge clock.
-Creating register for signal `\adc_sample_ctrl.\adc_start' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:121$11'.
-  created $dff cell `$procdff$282' with positive edge clock.
-Creating register for signal `\adc_sample_ctrl.\adc_ch' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:121$11'.
-  created $dff cell `$procdff$283' with positive edge clock.
-Creating register for signal `\adc_sample_ctrl.\discard_count' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:121$11'.
-  created $dff cell `$procdff$284' with positive edge clock.
-Creating register for signal `\adc_sample_ctrl.\deliver_count' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:121$11'.
-  created $dff cell `$procdff$285' with positive edge clock.
-Creating register for signal `\adc_sample_ctrl.\fsm_state' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:121$11'.
-  created $dff cell `$procdff$286' with positive edge clock.
-Creating register for signal `\adc_sample_ctrl.\acc0' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:121$11'.
-  created $dff cell `$procdff$287' with positive edge clock.
-Creating register for signal `\adc_sample_ctrl.\acc1' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:121$11'.
-  created $dff cell `$procdff$288' with positive edge clock.
-Creating register for signal `\adc_sample_ctrl.\srv0' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:121$11'.
-  created $dff cell `$procdff$289' with positive edge clock.
-Creating register for signal `\adc_sample_ctrl.\srv1' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:121$11'.
-  created $dff cell `$procdff$290' with positive edge clock.
-Creating register for signal `\adc_sample_ctrl.\rr_ptr' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:121$11'.
-  created $dff cell `$procdff$291' with positive edge clock.
-Creating register for signal `\adc_sample_ctrl.\cur_ch' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:121$11'.
-  created $dff cell `$procdff$292' with positive edge clock.
-Creating register for signal `\adc_sample_ctrl.\last_start_ch' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:121$11'.
-  created $dff cell `$procdff$293' with positive edge clock.
-Creating register for signal `\adc_sample_ctrl.\ever_started' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:121$11'.
-  created $dff cell `$procdff$294' with positive edge clock.
-Creating register for signal `\adc_sample_ctrl.\conv_is_disc' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:121$11'.
-  created $dff cell `$procdff$295' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.\rd_data' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$800' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.\rd_ch' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$801' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.\rd_valid' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$802' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.\adc_start' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$803' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.\adc_ch' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$804' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.\discard_count' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$805' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.\deliver_count' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$806' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.\fsm_state' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$807' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.\acc0' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$808' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.\acc1' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$809' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.\srv0' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$810' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.\srv1' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$811' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.\deliv0' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$812' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.\deliv1' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$813' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.\wr0' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$814' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.\rd0p' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$815' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.\wr1' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$816' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.\rd1p' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$817' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.\cur_ch' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$818' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.\ever_started' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$819' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.\last_start_ch' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$820' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.\run_ch' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$821' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.\run_cnt' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$822' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.\rr_ptr' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$823' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.\i' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$824' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.$memwr$\mem0$rtl/adc_sample_ctrl.v:266$2_EN' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$825' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.$memwr$\mem1$rtl/adc_sample_ctrl.v:267$3_EN' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$826' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.$memwr$\mem0$rtl/adc_sample_ctrl.v:266$4_EN' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$827' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.$memwr$\mem1$rtl/adc_sample_ctrl.v:267$5_EN' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$828' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.$memwr$\mem0$rtl/adc_sample_ctrl.v:266$6_EN' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$829' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.$memwr$\mem1$rtl/adc_sample_ctrl.v:267$7_EN' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$830' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.$memwr$\mem0$rtl/adc_sample_ctrl.v:266$8_EN' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$831' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.$memwr$\mem1$rtl/adc_sample_ctrl.v:267$9_EN' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$832' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_ADDR' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$833' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_DATA' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$834' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_EN' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$835' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_ADDR' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$836' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_DATA' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$837' with positive edge clock.
+Creating register for signal `\adc_sample_ctrl.$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_EN' using process `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+  created $dff cell `$procdff$838' with positive edge clock.
 
 3.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
 
 3.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
-Found and cleaned up 10 empty switches in `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:121$11'.
-Removing empty process `adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:121$11'.
-Found and cleaned up 5 empty switches in `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:96$5'.
-Removing empty process `adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:96$5'.
-Cleaned up 15 empty switches.
+Found and cleaned up 19 empty switches in `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+Removing empty process `adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:239$84'.
+Found and cleaned up 2 empty switches in `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:222$78'.
+Removing empty process `adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:222$78'.
+Found and cleaned up 6 empty switches in `\adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:164$36'.
+Removing empty process `adc_sample_ctrl.$proc$rtl/adc_sample_ctrl.v:164$36'.
+Cleaned up 27 empty switches.
 
 3.2.12. Executing OPT_EXPR pass (perform const folding).
 Optimizing module adc_sample_ctrl.
-<suppressed ~24 debug messages>
+<suppressed ~49 debug messages>
 
 3.3. Executing OPT_EXPR pass (perform const folding).
 Optimizing module adc_sample_ctrl.
 
 3.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \adc_sample_ctrl..
-Removed 12 unused cells and 114 unused wires.
-<suppressed ~14 debug messages>
+Removed 23 unused cells and 320 unused wires.
+<suppressed ~25 debug messages>
 
 3.5. Executing CHECK pass (checking for obvious problems).
 Checking module adc_sample_ctrl...
@@ -174,45 +269,158 @@ Optimizing module adc_sample_ctrl.
 
 3.6.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\adc_sample_ctrl'.
-<suppressed ~54 debug messages>
-Removed a total of 18 cells.
+<suppressed ~189 debug messages>
+Removed a total of 63 cells.
 
 3.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
 Running muxtree optimizer on module \adc_sample_ctrl..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
-      Replacing known input bits on port A of cell $procmux$223: \rr_ptr -> 1'1
-      Replacing known input bits on port A of cell $procmux$254: \rr_ptr -> 1'0
   Analyzing evaluation results.
-    dead port 1/2 on $mux $procmux$217.
-    dead port 2/2 on $mux $procmux$220.
+    dead port 2/2 on $mux $procmux$173.
+    dead port 2/2 on $mux $procmux$175.
+    dead port 1/2 on $mux $procmux$178.
+    dead port 2/2 on $mux $procmux$185.
+    dead port 2/2 on $mux $procmux$187.
+    dead port 1/2 on $mux $procmux$190.
+    dead port 2/2 on $mux $procmux$197.
+    dead port 2/2 on $mux $procmux$199.
+    dead port 1/2 on $mux $procmux$202.
+    dead port 2/2 on $mux $procmux$209.
+    dead port 2/2 on $mux $procmux$211.
+    dead port 1/2 on $mux $procmux$214.
+    dead port 2/2 on $mux $procmux$221.
+    dead port 2/2 on $mux $procmux$223.
     dead port 1/2 on $mux $procmux$226.
-    dead port 2/2 on $mux $procmux$229.
+    dead port 2/2 on $mux $procmux$233.
     dead port 2/2 on $mux $procmux$235.
-    dead port 2/2 on $mux $procmux$241.
-    dead port 1/2 on $mux $procmux$248.
-    dead port 1/2 on $mux $procmux$250.
-    dead port 1/2 on $mux $procmux$257.
-    dead port 1/2 on $mux $procmux$259.
+    dead port 1/2 on $mux $procmux$238.
+    dead port 2/2 on $mux $procmux$244.
+    dead port 1/2 on $mux $procmux$247.
+    dead port 2/2 on $mux $procmux$253.
+    dead port 1/2 on $mux $procmux$256.
+    dead port 2/2 on $mux $procmux$262.
     dead port 1/2 on $mux $procmux$265.
-    dead port 1/2 on $mux $procmux$271.
-Removed 12 multiplexer ports.
-<suppressed ~18 debug messages>
+    dead port 2/2 on $mux $procmux$271.
+    dead port 1/2 on $mux $procmux$274.
+    dead port 2/2 on $mux $procmux$280.
+    dead port 1/2 on $mux $procmux$283.
+    dead port 2/2 on $mux $procmux$289.
+    dead port 1/2 on $mux $procmux$292.
+    dead port 1/2 on $mux $procmux$298.
+    dead port 1/2 on $mux $procmux$304.
+    dead port 1/2 on $mux $procmux$310.
+    dead port 1/2 on $mux $procmux$316.
+    dead port 1/2 on $mux $procmux$322.
+    dead port 1/2 on $mux $procmux$328.
+    dead port 2/2 on $mux $procmux$691.
+    dead port 1/2 on $mux $procmux$704.
+    dead port 2/2 on $mux $procmux$707.
+    dead port 2/2 on $mux $procmux$709.
+    dead port 1/2 on $mux $procmux$715.
+    dead port 2/2 on $mux $procmux$718.
+    dead port 2/2 on $mux $procmux$720.
+    dead port 2/2 on $mux $procmux$727.
+    dead port 2/2 on $mux $procmux$729.
+    dead port 2/2 on $mux $procmux$736.
+    dead port 2/2 on $mux $procmux$738.
+    dead port 1/2 on $mux $procmux$746.
+    dead port 1/2 on $mux $procmux$748.
+    dead port 2/2 on $mux $procmux$750.
+    dead port 1/2 on $mux $procmux$758.
+    dead port 1/2 on $mux $procmux$760.
+    dead port 2/2 on $mux $procmux$762.
+    dead port 1/2 on $mux $procmux$769.
+    dead port 2/2 on $mux $procmux$771.
+    dead port 1/2 on $mux $procmux$778.
+    dead port 2/2 on $mux $procmux$780.
+    dead port 2/2 on $mux $procmux$786.
+    dead port 2/2 on $mux $procmux$792.
+Removed 59 multiplexer ports.
+<suppressed ~42 debug messages>
 
 3.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \adc_sample_ctrl.
-Performed a total of 0 changes.
+    Consolidated identical input bits for $mux cell $procmux$207:
+      Old ports: A=12'000000000000, B=12'111111111111, Y=$procmux$207_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$207_Y [0]
+      New connections: $procmux$207_Y [11:1] = { $procmux$207_Y [0] $procmux$207_Y [0] $procmux$207_Y [0] $procmux$207_Y [0] $procmux$207_Y [0] $procmux$207_Y [0] $procmux$207_Y [0] $procmux$207_Y [0] $procmux$207_Y [0] $procmux$207_Y [0] $procmux$207_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$334:
+      Old ports: A=12'000000000000, B=12'111111111111, Y=$0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$9_EN[11:0]$92
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$9_EN[11:0]$92 [0]
+      New connections: $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$9_EN[11:0]$92 [11:1] = { $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$9_EN[11:0]$92 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$9_EN[11:0]$92 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$9_EN[11:0]$92 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$9_EN[11:0]$92 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$9_EN[11:0]$92 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$9_EN[11:0]$92 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$9_EN[11:0]$92 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$9_EN[11:0]$92 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$9_EN[11:0]$92 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$9_EN[11:0]$92 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$9_EN[11:0]$92 [0] }
+    Consolidated identical input bits for $mux cell $procmux$337:
+      Old ports: A=12'000000000000, B=12'111111111111, Y=$0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$8_EN[11:0]$91
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$8_EN[11:0]$91 [0]
+      New connections: $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$8_EN[11:0]$91 [11:1] = { $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$8_EN[11:0]$91 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$8_EN[11:0]$91 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$8_EN[11:0]$91 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$8_EN[11:0]$91 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$8_EN[11:0]$91 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$8_EN[11:0]$91 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$8_EN[11:0]$91 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$8_EN[11:0]$91 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$8_EN[11:0]$91 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$8_EN[11:0]$91 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$8_EN[11:0]$91 [0] }
+    Consolidated identical input bits for $mux cell $procmux$340:
+      Old ports: A=12'000000000000, B=12'111111111111, Y=$0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$7_EN[11:0]$90
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$7_EN[11:0]$90 [0]
+      New connections: $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$7_EN[11:0]$90 [11:1] = { $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$7_EN[11:0]$90 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$7_EN[11:0]$90 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$7_EN[11:0]$90 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$7_EN[11:0]$90 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$7_EN[11:0]$90 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$7_EN[11:0]$90 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$7_EN[11:0]$90 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$7_EN[11:0]$90 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$7_EN[11:0]$90 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$7_EN[11:0]$90 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$7_EN[11:0]$90 [0] }
+    Consolidated identical input bits for $mux cell $procmux$343:
+      Old ports: A=12'000000000000, B=12'111111111111, Y=$0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$6_EN[11:0]$89
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$6_EN[11:0]$89 [0]
+      New connections: $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$6_EN[11:0]$89 [11:1] = { $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$6_EN[11:0]$89 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$6_EN[11:0]$89 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$6_EN[11:0]$89 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$6_EN[11:0]$89 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$6_EN[11:0]$89 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$6_EN[11:0]$89 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$6_EN[11:0]$89 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$6_EN[11:0]$89 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$6_EN[11:0]$89 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$6_EN[11:0]$89 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$6_EN[11:0]$89 [0] }
+    Consolidated identical input bits for $mux cell $procmux$346:
+      Old ports: A=12'000000000000, B=12'111111111111, Y=$0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$5_EN[11:0]$88
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$5_EN[11:0]$88 [0]
+      New connections: $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$5_EN[11:0]$88 [11:1] = { $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$5_EN[11:0]$88 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$5_EN[11:0]$88 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$5_EN[11:0]$88 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$5_EN[11:0]$88 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$5_EN[11:0]$88 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$5_EN[11:0]$88 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$5_EN[11:0]$88 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$5_EN[11:0]$88 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$5_EN[11:0]$88 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$5_EN[11:0]$88 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$5_EN[11:0]$88 [0] }
+    Consolidated identical input bits for $mux cell $procmux$349:
+      Old ports: A=12'000000000000, B=12'111111111111, Y=$0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$4_EN[11:0]$87
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$4_EN[11:0]$87 [0]
+      New connections: $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$4_EN[11:0]$87 [11:1] = { $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$4_EN[11:0]$87 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$4_EN[11:0]$87 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$4_EN[11:0]$87 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$4_EN[11:0]$87 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$4_EN[11:0]$87 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$4_EN[11:0]$87 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$4_EN[11:0]$87 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$4_EN[11:0]$87 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$4_EN[11:0]$87 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$4_EN[11:0]$87 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$4_EN[11:0]$87 [0] }
+    Consolidated identical input bits for $mux cell $procmux$352:
+      Old ports: A=12'000000000000, B=12'111111111111, Y=$0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$3_EN[11:0]$86
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$3_EN[11:0]$86 [0]
+      New connections: $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$3_EN[11:0]$86 [11:1] = { $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$3_EN[11:0]$86 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$3_EN[11:0]$86 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$3_EN[11:0]$86 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$3_EN[11:0]$86 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$3_EN[11:0]$86 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$3_EN[11:0]$86 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$3_EN[11:0]$86 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$3_EN[11:0]$86 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$3_EN[11:0]$86 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$3_EN[11:0]$86 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:267$3_EN[11:0]$86 [0] }
+    Consolidated identical input bits for $mux cell $procmux$355:
+      Old ports: A=12'000000000000, B=12'111111111111, Y=$0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$2_EN[11:0]$85
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$2_EN[11:0]$85 [0]
+      New connections: $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$2_EN[11:0]$85 [11:1] = { $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$2_EN[11:0]$85 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$2_EN[11:0]$85 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$2_EN[11:0]$85 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$2_EN[11:0]$85 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$2_EN[11:0]$85 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$2_EN[11:0]$85 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$2_EN[11:0]$85 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$2_EN[11:0]$85 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$2_EN[11:0]$85 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$2_EN[11:0]$85 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:266$2_EN[11:0]$85 [0] }
+    Consolidated identical input bits for $mux cell $procmux$171:
+      Old ports: A=12'111111111111, B=12'000000000000, Y=$procmux$171_Y
+      New ports: A=1'1, B=1'0, Y=$procmux$171_Y [0]
+      New connections: $procmux$171_Y [11:1] = { $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] }
+  Optimizing cells in module \adc_sample_ctrl.
+    Consolidated identical input bits for $mux cell $procmux$242:
+      Old ports: A=12'000000000000, B=$4$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_EN[11:0]$146, Y=$procmux$242_Y
+      New ports: A=1'0, B=$procmux$207_Y [0], Y=$procmux$242_Y [0]
+      New connections: $procmux$242_Y [11:1] = { $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$269:
+      Old ports: A=12'000000000000, B=$4$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_EN[11:0]$143, Y=$procmux$269_Y
+      New ports: A=1'0, B=$procmux$171_Y [0], Y=$procmux$269_Y [0]
+      New connections: $procmux$269_Y [11:1] = { $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] }
+  Optimizing cells in module \adc_sample_ctrl.
+    Consolidated identical input bits for $mux cell $procmux$295:
+      Old ports: A=12'000000000000, B=$3$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_EN[11:0]$139, Y=$procmux$295_Y
+      New ports: A=1'0, B=$procmux$242_Y [0], Y=$procmux$295_Y [0]
+      New connections: $procmux$295_Y [11:1] = { $procmux$295_Y [0] $procmux$295_Y [0] $procmux$295_Y [0] $procmux$295_Y [0] $procmux$295_Y [0] $procmux$295_Y [0] $procmux$295_Y [0] $procmux$295_Y [0] $procmux$295_Y [0] $procmux$295_Y [0] $procmux$295_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$313:
+      Old ports: A=12'000000000000, B=$3$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_EN[11:0]$136, Y=$procmux$313_Y
+      New ports: A=1'0, B=$procmux$269_Y [0], Y=$procmux$313_Y [0]
+      New connections: $procmux$313_Y [11:1] = { $procmux$313_Y [0] $procmux$313_Y [0] $procmux$313_Y [0] $procmux$313_Y [0] $procmux$313_Y [0] $procmux$313_Y [0] $procmux$313_Y [0] $procmux$313_Y [0] $procmux$313_Y [0] $procmux$313_Y [0] $procmux$313_Y [0] }
+  Optimizing cells in module \adc_sample_ctrl.
+    Consolidated identical input bits for $mux cell $procmux$380:
+      Old ports: A=$2$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_EN[11:0]$122, B=12'000000000000, Y=$0$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_EN[11:0]$98
+      New ports: A=$procmux$295_Y [0], B=1'0, Y=$0$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_EN[11:0]$98 [0]
+      New connections: $0$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_EN[11:0]$98 [11:1] = { $0$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_EN[11:0]$98 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_EN[11:0]$98 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_EN[11:0]$98 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_EN[11:0]$98 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_EN[11:0]$98 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_EN[11:0]$98 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_EN[11:0]$98 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_EN[11:0]$98 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_EN[11:0]$98 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_EN[11:0]$98 [0] $0$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_EN[11:0]$98 [0] }
+    Consolidated identical input bits for $mux cell $procmux$389:
+      Old ports: A=$2$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_EN[11:0]$119, B=12'000000000000, Y=$0$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_EN[11:0]$95
+      New ports: A=$procmux$313_Y [0], B=1'0, Y=$0$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_EN[11:0]$95 [0]
+      New connections: $0$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_EN[11:0]$95 [11:1] = { $0$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_EN[11:0]$95 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_EN[11:0]$95 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_EN[11:0]$95 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_EN[11:0]$95 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_EN[11:0]$95 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_EN[11:0]$95 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_EN[11:0]$95 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_EN[11:0]$95 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_EN[11:0]$95 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_EN[11:0]$95 [0] $0$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_EN[11:0]$95 [0] }
+  Optimizing cells in module \adc_sample_ctrl.
+Performed a total of 16 changes.
 
 3.6.5. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\adc_sample_ctrl'.
-<suppressed ~3 debug messages>
-Removed a total of 1 cells.
+<suppressed ~87 debug messages>
+Removed a total of 29 cells.
 
 3.6.6. Executing OPT_DFF pass (perform DFF optimizations).
 
 3.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \adc_sample_ctrl..
-Removed 0 unused cells and 31 unused wires.
+Removed 0 unused cells and 151 unused wires.
 <suppressed ~1 debug messages>
 
 3.6.8. Executing OPT_EXPR pass (perform const folding).
@@ -226,25 +434,62 @@ Running muxtree optimizer on module \adc_sample_ctrl..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~19 debug messages>
+<suppressed ~44 debug messages>
 
 3.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \adc_sample_ctrl.
-Performed a total of 0 changes.
+    New ctrl vector for $pmux cell $procmux$364: { $auto$opt_reduce.cc:134:opt_pmux$852 $procmux$368_CMP $eq$rtl/adc_sample_ctrl.v:142$23_Y }
+    New ctrl vector for $pmux cell $procmux$428: { $auto$opt_reduce.cc:134:opt_pmux$854 $eq$rtl/adc_sample_ctrl.v:142$23_Y }
+    New ctrl vector for $pmux cell $procmux$447: { $auto$opt_reduce.cc:134:opt_pmux$856 $eq$rtl/adc_sample_ctrl.v:142$23_Y }
+    New ctrl vector for $pmux cell $procmux$466: { $auto$opt_reduce.cc:134:opt_pmux$858 $eq$rtl/adc_sample_ctrl.v:142$23_Y }
+    New ctrl vector for $pmux cell $procmux$548: { $auto$opt_reduce.cc:134:opt_pmux$860 $eq$rtl/adc_sample_ctrl.v:142$23_Y }
+    New ctrl vector for $pmux cell $procmux$576: { $auto$opt_reduce.cc:134:opt_pmux$862 $eq$rtl/adc_sample_ctrl.v:142$23_Y }
+    New ctrl vector for $pmux cell $procmux$649: { $auto$opt_reduce.cc:134:opt_pmux$864 $procmux$368_CMP $eq$rtl/adc_sample_ctrl.v:142$23_Y }
+  Optimizing cells in module \adc_sample_ctrl.
+Performed a total of 7 changes.
 
 3.6.12. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\adc_sample_ctrl'.
-Removed a total of 0 cells.
+<suppressed ~18 debug messages>
+Removed a total of 6 cells.
 
 3.6.13. Executing OPT_DFF pass (perform DFF optimizations).
 
 3.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \adc_sample_ctrl..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
 
 3.6.15. Executing OPT_EXPR pass (perform const folding).
 Optimizing module adc_sample_ctrl.
 
-3.6.16. Finished OPT passes. (There is nothing left to do.)
+3.6.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.6.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \adc_sample_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~44 debug messages>
+
+3.6.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \adc_sample_ctrl.
+Performed a total of 0 changes.
+
+3.6.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\adc_sample_ctrl'.
+Removed a total of 0 cells.
+
+3.6.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.6.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \adc_sample_ctrl..
+
+3.6.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module adc_sample_ctrl.
+
+3.6.23. Finished OPT passes. (There is nothing left to do.)
 
 3.7. Executing FSM pass (extract and optimize FSM).
 
@@ -283,7 +528,7 @@ Running muxtree optimizer on module \adc_sample_ctrl..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~19 debug messages>
+<suppressed ~44 debug messages>
 
 3.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \adc_sample_ctrl.
@@ -294,46 +539,62 @@ Finding identical cells in module `\adc_sample_ctrl'.
 Removed a total of 0 cells.
 
 3.8.6. Executing OPT_DFF pass (perform DFF optimizations).
-Adding SRST signal on $procdff$294 ($dff) from module adc_sample_ctrl (D = $procmux$60_Y, Q = \ever_started, rval = 1'0).
-Adding EN signal on $auto$ff.cc:266:slice$298 ($sdff) from module adc_sample_ctrl (D = 1'1, Q = \ever_started).
-Adding SRST signal on $procdff$293 ($dff) from module adc_sample_ctrl (D = $procmux$71_Y, Q = \last_start_ch, rval = 1'0).
-Adding EN signal on $auto$ff.cc:266:slice$302 ($sdff) from module adc_sample_ctrl (D = \pick_ch, Q = \last_start_ch).
-Adding SRST signal on $procdff$292 ($dff) from module adc_sample_ctrl (D = $procmux$82_Y, Q = \cur_ch, rval = 1'0).
-Adding EN signal on $auto$ff.cc:266:slice$306 ($sdff) from module adc_sample_ctrl (D = \pick_ch, Q = \cur_ch).
-Adding SRST signal on $procdff$291 ($dff) from module adc_sample_ctrl (D = $procmux$90_Y, Q = \rr_ptr, rval = 1'0).
-Adding EN signal on $auto$ff.cc:266:slice$310 ($sdff) from module adc_sample_ctrl (D = $auto$rtlil.cc:2371:Not$297, Q = \rr_ptr).
-Adding SRST signal on $procdff$290 ($dff) from module adc_sample_ctrl (D = $procmux$104_Y, Q = \srv1, rval = 8'00000000).
-Adding EN signal on $auto$ff.cc:266:slice$314 ($sdff) from module adc_sample_ctrl (D = $add$rtl/adc_sample_ctrl.v:163$21_Y, Q = \srv1).
-Adding SRST signal on $procdff$289 ($dff) from module adc_sample_ctrl (D = $procmux$118_Y, Q = \srv0, rval = 8'00000000).
-Adding EN signal on $auto$ff.cc:266:slice$318 ($sdff) from module adc_sample_ctrl (D = $add$rtl/adc_sample_ctrl.v:162$20_Y, Q = \srv0).
-Adding SRST signal on $procdff$288 ($dff) from module adc_sample_ctrl (D = $procmux$123_Y, Q = \acc1, rval = 8'00000000).
-Adding EN signal on $auto$ff.cc:266:slice$324 ($sdff) from module adc_sample_ctrl (D = $add$rtl/adc_sample_ctrl.v:143$15_Y, Q = \acc1).
-Adding SRST signal on $procdff$287 ($dff) from module adc_sample_ctrl (D = $procmux$128_Y, Q = \acc0, rval = 8'00000000).
-Adding EN signal on $auto$ff.cc:266:slice$326 ($sdff) from module adc_sample_ctrl (D = $add$rtl/adc_sample_ctrl.v:142$13_Y, Q = \acc0).
-Adding SRST signal on $procdff$286 ($dff) from module adc_sample_ctrl (D = $procmux$136_Y, Q = \fsm_state, rval = 3'000).
-Adding EN signal on $auto$ff.cc:266:slice$328 ($sdff) from module adc_sample_ctrl (D = $procmux$136_Y, Q = \fsm_state).
-Adding SRST signal on $procdff$285 ($dff) from module adc_sample_ctrl (D = $procmux$156_Y, Q = \deliver_count, rval = 16'0000000000000000).
-Adding EN signal on $auto$ff.cc:266:slice$340 ($sdff) from module adc_sample_ctrl (D = $add$rtl/adc_sample_ctrl.v:201$26_Y, Q = \deliver_count).
-Adding SRST signal on $procdff$284 ($dff) from module adc_sample_ctrl (D = $procmux$166_Y, Q = \discard_count, rval = 16'0000000000000000).
-Adding EN signal on $auto$ff.cc:266:slice$344 ($sdff) from module adc_sample_ctrl (D = $add$rtl/adc_sample_ctrl.v:178$25_Y, Q = \discard_count).
-Adding SRST signal on $procdff$283 ($dff) from module adc_sample_ctrl (D = $procmux$176_Y, Q = \adc_ch, rval = 1'0).
-Adding EN signal on $auto$ff.cc:266:slice$348 ($sdff) from module adc_sample_ctrl (D = $procmux$176_Y, Q = \adc_ch).
-Adding SRST signal on $procdff$282 ($dff) from module adc_sample_ctrl (D = $procmux$33_Y, Q = \adc_start, rval = 1'0).
-Adding SRST signal on $procdff$281 ($dff) from module adc_sample_ctrl (D = $procmux$187_Y, Q = \rd_valid, rval = 1'0).
-Adding EN signal on $auto$ff.cc:266:slice$359 ($sdff) from module adc_sample_ctrl (D = $procmux$187_Y, Q = \rd_valid).
-Adding SRST signal on $procdff$280 ($dff) from module adc_sample_ctrl (D = $procmux$199_Y, Q = \rd_ch, rval = 1'0).
-Adding EN signal on $auto$ff.cc:266:slice$369 ($sdff) from module adc_sample_ctrl (D = \cur_ch, Q = \rd_ch).
-Adding SRST signal on $procdff$279 ($dff) from module adc_sample_ctrl (D = $procmux$208_Y, Q = \rd_data, rval = 12'000000000000).
-Adding EN signal on $auto$ff.cc:266:slice$373 ($sdff) from module adc_sample_ctrl (D = \adc_data, Q = \rd_data).
+Adding SRST signal on $procdff$823 ($dff) from module adc_sample_ctrl (D = $procmux$398_Y, Q = \rr_ptr, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$865 ($sdff) from module adc_sample_ctrl (D = $auto$rtlil.cc:2371:Not$850, Q = \rr_ptr).
+Adding SRST signal on $procdff$822 ($dff) from module adc_sample_ctrl (D = $procmux$407_Y, Q = \run_cnt, rval = 2'00).
+Adding EN signal on $auto$ff.cc:266:slice$867 ($sdff) from module adc_sample_ctrl (D = $procmux$405_Y, Q = \run_cnt).
+Adding SRST signal on $procdff$821 ($dff) from module adc_sample_ctrl (D = $procmux$416_Y, Q = \run_ch, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$869 ($sdff) from module adc_sample_ctrl (D = \load_sel, Q = \run_ch).
+Adding SRST signal on $procdff$820 ($dff) from module adc_sample_ctrl (D = $procmux$428_Y, Q = \last_start_ch, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$875 ($sdff) from module adc_sample_ctrl (D = $procmux$428_Y, Q = \last_start_ch).
+Adding SRST signal on $procdff$819 ($dff) from module adc_sample_ctrl (D = $procmux$447_Y, Q = \ever_started, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$883 ($sdff) from module adc_sample_ctrl (D = $procmux$447_Y, Q = \ever_started).
+Adding SRST signal on $procdff$818 ($dff) from module adc_sample_ctrl (D = $procmux$466_Y, Q = \cur_ch, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$891 ($sdff) from module adc_sample_ctrl (D = $procmux$466_Y, Q = \cur_ch).
+Adding SRST signal on $procdff$817 ($dff) from module adc_sample_ctrl (D = $procmux$482_Y, Q = \rd1p, rval = 3'000).
+Adding EN signal on $auto$ff.cc:266:slice$899 ($sdff) from module adc_sample_ctrl (D = $add$rtl/adc_sample_ctrl.v:370$160_Y, Q = \rd1p).
+Adding SRST signal on $procdff$816 ($dff) from module adc_sample_ctrl (D = $procmux$494_Y, Q = \wr1, rval = 3'000).
+Adding EN signal on $auto$ff.cc:266:slice$903 ($sdff) from module adc_sample_ctrl (D = $add$rtl/adc_sample_ctrl.v:330$148_Y, Q = \wr1).
+Adding SRST signal on $procdff$815 ($dff) from module adc_sample_ctrl (D = $procmux$503_Y, Q = \rd0p, rval = 3'000).
+Adding EN signal on $auto$ff.cc:266:slice$907 ($sdff) from module adc_sample_ctrl (D = $add$rtl/adc_sample_ctrl.v:366$157_Y, Q = \rd0p).
+Adding SRST signal on $procdff$814 ($dff) from module adc_sample_ctrl (D = $procmux$515_Y, Q = \wr0, rval = 3'000).
+Adding EN signal on $auto$ff.cc:266:slice$913 ($sdff) from module adc_sample_ctrl (D = $add$rtl/adc_sample_ctrl.v:327$147_Y, Q = \wr0).
+Adding SRST signal on $procdff$813 ($dff) from module adc_sample_ctrl (D = $procmux$524_Y, Q = \deliv1, rval = 3'000).
+Adding EN signal on $auto$ff.cc:266:slice$919 ($sdff) from module adc_sample_ctrl (D = $add$rtl/adc_sample_ctrl.v:371$161_Y, Q = \deliv1).
+Adding SRST signal on $procdff$812 ($dff) from module adc_sample_ctrl (D = $procmux$533_Y, Q = \deliv0, rval = 3'000).
+Adding EN signal on $auto$ff.cc:266:slice$923 ($sdff) from module adc_sample_ctrl (D = $add$rtl/adc_sample_ctrl.v:367$158_Y, Q = \deliv0).
+Adding SRST signal on $procdff$811 ($dff) from module adc_sample_ctrl (D = $procmux$548_Y, Q = \srv1, rval = 3'000).
+Adding EN signal on $auto$ff.cc:266:slice$929 ($sdff) from module adc_sample_ctrl (D = $procmux$548_Y, Q = \srv1).
+Adding SRST signal on $procdff$810 ($dff) from module adc_sample_ctrl (D = $procmux$576_Y, Q = \srv0, rval = 3'000).
+Adding EN signal on $auto$ff.cc:266:slice$937 ($sdff) from module adc_sample_ctrl (D = $procmux$576_Y, Q = \srv0).
+Adding SRST signal on $procdff$809 ($dff) from module adc_sample_ctrl (D = $procmux$594_Y, Q = \acc1, rval = 3'000).
+Adding EN signal on $auto$ff.cc:266:slice$945 ($sdff) from module adc_sample_ctrl (D = $add$rtl/adc_sample_ctrl.v:272$116_Y, Q = \acc1).
+Adding SRST signal on $procdff$808 ($dff) from module adc_sample_ctrl (D = $procmux$599_Y, Q = \acc0, rval = 3'000).
+Adding EN signal on $auto$ff.cc:266:slice$947 ($sdff) from module adc_sample_ctrl (D = $add$rtl/adc_sample_ctrl.v:271$114_Y, Q = \acc0).
+Adding SRST signal on $procdff$807 ($dff) from module adc_sample_ctrl (D = $procmux$611_Y, Q = \fsm_state, rval = 3'000).
+Adding EN signal on $auto$ff.cc:266:slice$949 ($sdff) from module adc_sample_ctrl (D = $procmux$611_Y, Q = \fsm_state).
+Adding SRST signal on $procdff$806 ($dff) from module adc_sample_ctrl (D = $procmux$628_Y, Q = \deliver_count, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$961 ($sdff) from module adc_sample_ctrl (D = $add$rtl/adc_sample_ctrl.v:389$167_Y, Q = \deliver_count).
+Adding SRST signal on $procdff$805 ($dff) from module adc_sample_ctrl (D = $procmux$637_Y, Q = \discard_count, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$963 ($sdff) from module adc_sample_ctrl (D = $add$rtl/adc_sample_ctrl.v:315$133_Y, Q = \discard_count).
+Adding SRST signal on $procdff$804 ($dff) from module adc_sample_ctrl (D = $procmux$649_Y, Q = \adc_ch, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$967 ($sdff) from module adc_sample_ctrl (D = $procmux$649_Y, Q = \adc_ch).
+Adding SRST signal on $procdff$803 ($dff) from module adc_sample_ctrl (D = $procmux$364_Y, Q = \adc_start, rval = 1'0).
+Adding SRST signal on $procdff$802 ($dff) from module adc_sample_ctrl (D = $procmux$667_Y, Q = \rd_valid, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$978 ($sdff) from module adc_sample_ctrl (D = $procmux$667_Y, Q = \rd_valid).
+Adding SRST signal on $procdff$801 ($dff) from module adc_sample_ctrl (D = $procmux$673_Y, Q = \rd_ch, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$982 ($sdff) from module adc_sample_ctrl (D = \load_sel, Q = \rd_ch).
+Adding SRST signal on $procdff$800 ($dff) from module adc_sample_ctrl (D = $procmux$682_Y, Q = \rd_data, rval = 12'000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$984 ($sdff) from module adc_sample_ctrl (D = $procmux$680_Y, Q = \rd_data).
 
 3.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \adc_sample_ctrl..
-Removed 40 unused cells and 40 unused wires.
-<suppressed ~41 debug messages>
+Removed 49 unused cells and 49 unused wires.
+<suppressed ~50 debug messages>
 
 3.8.8. Executing OPT_EXPR pass (perform const folding).
 Optimizing module adc_sample_ctrl.
-<suppressed ~2 debug messages>
+<suppressed ~7 debug messages>
 
 3.8.9. Rerunning OPT passes. (Maybe there is more to do..)
 
@@ -343,7 +604,7 @@ Running muxtree optimizer on module \adc_sample_ctrl..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~7 debug messages>
+<suppressed ~31 debug messages>
 
 3.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \adc_sample_ctrl.
@@ -351,14 +612,14 @@ Performed a total of 0 changes.
 
 3.8.12. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\adc_sample_ctrl'.
-<suppressed ~27 debug messages>
-Removed a total of 9 cells.
+<suppressed ~57 debug messages>
+Removed a total of 19 cells.
 
 3.8.13. Executing OPT_DFF pass (perform DFF optimizations).
 
 3.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \adc_sample_ctrl..
-Removed 0 unused cells and 8 unused wires.
+Removed 0 unused cells and 19 unused wires.
 <suppressed ~1 debug messages>
 
 3.8.15. Executing OPT_EXPR pass (perform const folding).
@@ -372,7 +633,7 @@ Running muxtree optimizer on module \adc_sample_ctrl..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~7 debug messages>
+<suppressed ~31 debug messages>
 
 3.8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \adc_sample_ctrl.
@@ -393,72 +654,157 @@ Optimizing module adc_sample_ctrl.
 3.8.23. Finished OPT passes. (There is nothing left to do.)
 
 3.9. Executing WREDUCE pass (reducing word size of cells).
-Removed top 29 bits (of 32) from port B of cell adc_sample_ctrl.$lt$rtl/adc_sample_ctrl.v:88$3 ($lt).
-Removed top 29 bits (of 32) from port B of cell adc_sample_ctrl.$lt$rtl/adc_sample_ctrl.v:89$4 ($lt).
-Removed top 7 bits (of 8) from port B of cell adc_sample_ctrl.$gt$rtl/adc_sample_ctrl.v:100$7 ($gt).
-Removed top 7 bits (of 8) from port B of cell adc_sample_ctrl.$gt$rtl/adc_sample_ctrl.v:103$8 ($gt).
-Removed top 7 bits (of 8) from port B of cell adc_sample_ctrl.$add$rtl/adc_sample_ctrl.v:142$13 ($add).
-Removed top 7 bits (of 8) from port B of cell adc_sample_ctrl.$add$rtl/adc_sample_ctrl.v:143$15 ($add).
-Removed top 7 bits (of 8) from port B of cell adc_sample_ctrl.$add$rtl/adc_sample_ctrl.v:162$20 ($add).
-Removed top 7 bits (of 8) from port B of cell adc_sample_ctrl.$add$rtl/adc_sample_ctrl.v:163$21 ($add).
-Removed top 15 bits (of 16) from port B of cell adc_sample_ctrl.$add$rtl/adc_sample_ctrl.v:178$25 ($add).
-Removed top 15 bits (of 16) from port B of cell adc_sample_ctrl.$add$rtl/adc_sample_ctrl.v:201$26 ($add).
-Removed top 1 bits (of 3) from port B of cell adc_sample_ctrl.$procmux$137_CMP0 ($eq).
-Removed top 1 bits (of 3) from port B of cell adc_sample_ctrl.$procmux$140_CMP0 ($eq).
-Removed top 2 bits (of 3) from port B of cell adc_sample_ctrl.$procmux$143_CMP0 ($eq).
-Removed top 1 bits (of 3) from mux cell adc_sample_ctrl.$procmux$145 ($mux).
-Removed top 1 bits (of 3) from wire adc_sample_ctrl.$procmux$145_Y.
+Removed top 30 address bits (of 32) from memory init port adc_sample_ctrl.$auto$proc_memwr.cc:45:proc_memwr$839 (mem0).
+Removed top 30 address bits (of 32) from memory init port adc_sample_ctrl.$auto$proc_memwr.cc:45:proc_memwr$840 (mem1).
+Removed top 30 address bits (of 32) from memory init port adc_sample_ctrl.$auto$proc_memwr.cc:45:proc_memwr$841 (mem0).
+Removed top 30 address bits (of 32) from memory init port adc_sample_ctrl.$auto$proc_memwr.cc:45:proc_memwr$842 (mem1).
+Removed top 30 address bits (of 32) from memory init port adc_sample_ctrl.$auto$proc_memwr.cc:45:proc_memwr$843 (mem0).
+Removed top 30 address bits (of 32) from memory init port adc_sample_ctrl.$auto$proc_memwr.cc:45:proc_memwr$844 (mem1).
+Removed top 30 address bits (of 32) from memory init port adc_sample_ctrl.$auto$proc_memwr.cc:45:proc_memwr$845 (mem0).
+Removed top 30 address bits (of 32) from memory init port adc_sample_ctrl.$auto$proc_memwr.cc:45:proc_memwr$846 (mem1).
+Removed top 29 bits (of 32) from port B of cell adc_sample_ctrl.$lt$rtl/adc_sample_ctrl.v:135$18 ($lt).
+Removed top 29 bits (of 32) from port B of cell adc_sample_ctrl.$lt$rtl/adc_sample_ctrl.v:136$19 ($lt).
+Removed top 1 bits (of 3) from port B of cell adc_sample_ctrl.$eq$rtl/adc_sample_ctrl.v:141$21 ($eq).
+Removed top 1 bits (of 3) from port B of cell adc_sample_ctrl.$eq$rtl/adc_sample_ctrl.v:142$23 ($eq).
+Removed top 2 bits (of 3) from port B of cell adc_sample_ctrl.$gt$rtl/adc_sample_ctrl.v:157$26 ($gt).
+Removed top 1 bits (of 3) from port B of cell adc_sample_ctrl.$ge$rtl/adc_sample_ctrl.v:158$28 ($ge).
+Removed top 2 bits (of 3) from port B of cell adc_sample_ctrl.$gt$rtl/adc_sample_ctrl.v:159$31 ($gt).
+Removed top 1 bits (of 3) from port B of cell adc_sample_ctrl.$ge$rtl/adc_sample_ctrl.v:160$33 ($ge).
+Removed top 2 bits (of 3) from port B of cell adc_sample_ctrl.$gt$rtl/adc_sample_ctrl.v:169$39 ($gt).
+Removed top 2 bits (of 3) from port B of cell adc_sample_ctrl.$gt$rtl/adc_sample_ctrl.v:172$43 ($gt).
+Removed top 2 bits (of 3) from port B of cell adc_sample_ctrl.$gt$rtl/adc_sample_ctrl.v:214$65 ($gt).
+Removed top 2 bits (of 3) from port B of cell adc_sample_ctrl.$gt$rtl/adc_sample_ctrl.v:216$70 ($gt).
+Removed top 2 bits (of 3) from port B of cell adc_sample_ctrl.$gt$rtl/adc_sample_ctrl.v:217$72 ($gt).
+Removed top 2 bits (of 3) from port B of cell adc_sample_ctrl.$gt$rtl/adc_sample_ctrl.v:218$75 ($gt).
+Removed top 1 bits (of 3) from mux cell adc_sample_ctrl.$ternary$rtl/adc_sample_ctrl.v:290$126 ($mux).
+Removed top 15 bits (of 16) from port B of cell adc_sample_ctrl.$add$rtl/adc_sample_ctrl.v:315$133 ($add).
+Removed top 1 bits (of 3) from mux cell adc_sample_ctrl.$ternary$rtl/adc_sample_ctrl.v:346$154 ($mux).
+Removed top 1 bits (of 2) from port B of cell adc_sample_ctrl.$add$rtl/adc_sample_ctrl.v:380$165 ($add).
+Removed top 15 bits (of 16) from port B of cell adc_sample_ctrl.$add$rtl/adc_sample_ctrl.v:389$167 ($add).
+Removed top 1 bits (of 3) from port B of cell adc_sample_ctrl.$auto$opt_dff.cc:195:make_patterns_logic$958 ($ne).
+Removed top 2 bits (of 3) from port B of cell adc_sample_ctrl.$procmux$368_CMP0 ($eq).
+Removed top 1 bits (of 3) from mux cell adc_sample_ctrl.$procmux$607 ($mux).
+Removed top 1 bits (of 3) from wire adc_sample_ctrl.$procmux$607_Y.
+Removed top 1 bits (of 3) from wire adc_sample_ctrl.$ternary$rtl/adc_sample_ctrl.v:290$126_Y.
+Removed top 1 bits (of 3) from wire adc_sample_ctrl.$ternary$rtl/adc_sample_ctrl.v:346$154_Y.
 
 3.10. Executing PEEPOPT pass (run peephole optimizers).
 
 3.11. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \adc_sample_ctrl..
-Removed 0 unused cells and 1 unused wires.
+Removed 0 unused cells and 3 unused wires.
 <suppressed ~1 debug messages>
 
 3.12. Executing ALUMACC pass (create $alu and $macc cells).
 Extracting $alu and $macc cells in module adc_sample_ctrl:
-  creating $macc model for $add$rtl/adc_sample_ctrl.v:142$13 ($add).
-  creating $macc model for $add$rtl/adc_sample_ctrl.v:143$15 ($add).
-  creating $macc model for $add$rtl/adc_sample_ctrl.v:162$20 ($add).
-  creating $macc model for $add$rtl/adc_sample_ctrl.v:163$21 ($add).
-  creating $macc model for $add$rtl/adc_sample_ctrl.v:178$25 ($add).
-  creating $macc model for $add$rtl/adc_sample_ctrl.v:201$26 ($add).
-  creating $macc model for $sub$rtl/adc_sample_ctrl.v:86$1 ($sub).
-  creating $macc model for $sub$rtl/adc_sample_ctrl.v:87$2 ($sub).
-  creating $alu model for $macc $sub$rtl/adc_sample_ctrl.v:87$2.
-  creating $alu model for $macc $sub$rtl/adc_sample_ctrl.v:86$1.
-  creating $alu model for $macc $add$rtl/adc_sample_ctrl.v:201$26.
-  creating $alu model for $macc $add$rtl/adc_sample_ctrl.v:178$25.
-  creating $alu model for $macc $add$rtl/adc_sample_ctrl.v:163$21.
-  creating $alu model for $macc $add$rtl/adc_sample_ctrl.v:162$20.
-  creating $alu model for $macc $add$rtl/adc_sample_ctrl.v:143$15.
-  creating $alu model for $macc $add$rtl/adc_sample_ctrl.v:142$13.
-  creating $alu model for $gt$rtl/adc_sample_ctrl.v:100$7 ($gt): new $alu
-  creating $alu model for $gt$rtl/adc_sample_ctrl.v:103$8 ($gt): new $alu
-  creating $alu model for $lt$rtl/adc_sample_ctrl.v:88$3 ($lt): new $alu
-  creating $alu model for $lt$rtl/adc_sample_ctrl.v:89$4 ($lt): new $alu
-  creating $alu cell for $lt$rtl/adc_sample_ctrl.v:89$4: $auto$alumacc.cc:485:replace_alu$382
-  creating $alu cell for $lt$rtl/adc_sample_ctrl.v:88$3: $auto$alumacc.cc:485:replace_alu$393
-  creating $alu cell for $gt$rtl/adc_sample_ctrl.v:103$8: $auto$alumacc.cc:485:replace_alu$404
-  creating $alu cell for $gt$rtl/adc_sample_ctrl.v:100$7: $auto$alumacc.cc:485:replace_alu$409
-  creating $alu cell for $add$rtl/adc_sample_ctrl.v:142$13: $auto$alumacc.cc:485:replace_alu$414
-  creating $alu cell for $add$rtl/adc_sample_ctrl.v:143$15: $auto$alumacc.cc:485:replace_alu$417
-  creating $alu cell for $add$rtl/adc_sample_ctrl.v:162$20: $auto$alumacc.cc:485:replace_alu$420
-  creating $alu cell for $add$rtl/adc_sample_ctrl.v:163$21: $auto$alumacc.cc:485:replace_alu$423
-  creating $alu cell for $add$rtl/adc_sample_ctrl.v:178$25: $auto$alumacc.cc:485:replace_alu$426
-  creating $alu cell for $add$rtl/adc_sample_ctrl.v:201$26: $auto$alumacc.cc:485:replace_alu$429
-  creating $alu cell for $sub$rtl/adc_sample_ctrl.v:86$1: $auto$alumacc.cc:485:replace_alu$432
-  creating $alu cell for $sub$rtl/adc_sample_ctrl.v:87$2: $auto$alumacc.cc:485:replace_alu$435
-  created 12 $alu and 0 $macc cells.
+  creating $macc model for $add$rtl/adc_sample_ctrl.v:271$114 ($add).
+  creating $macc model for $add$rtl/adc_sample_ctrl.v:272$116 ($add).
+  creating $macc model for $add$rtl/adc_sample_ctrl.v:287$124 ($add).
+  creating $macc model for $add$rtl/adc_sample_ctrl.v:288$125 ($add).
+  creating $macc model for $add$rtl/adc_sample_ctrl.v:315$133 ($add).
+  creating $macc model for $add$rtl/adc_sample_ctrl.v:327$147 ($add).
+  creating $macc model for $add$rtl/adc_sample_ctrl.v:330$148 ($add).
+  creating $macc model for $add$rtl/adc_sample_ctrl.v:366$157 ($add).
+  creating $macc model for $add$rtl/adc_sample_ctrl.v:367$158 ($add).
+  creating $macc model for $add$rtl/adc_sample_ctrl.v:370$160 ($add).
+  creating $macc model for $add$rtl/adc_sample_ctrl.v:371$161 ($add).
+  creating $macc model for $add$rtl/adc_sample_ctrl.v:380$165 ($add).
+  creating $macc model for $add$rtl/adc_sample_ctrl.v:389$167 ($add).
+  creating $macc model for $sub$rtl/adc_sample_ctrl.v:127$12 ($sub).
+  creating $macc model for $sub$rtl/adc_sample_ctrl.v:128$13 ($sub).
+  creating $macc model for $sub$rtl/adc_sample_ctrl.v:130$14 ($sub).
+  creating $macc model for $sub$rtl/adc_sample_ctrl.v:131$15 ($sub).
+  creating $macc model for $sub$rtl/adc_sample_ctrl.v:132$16 ($sub).
+  creating $macc model for $sub$rtl/adc_sample_ctrl.v:133$17 ($sub).
+  creating $macc model for $sub$rtl/adc_sample_ctrl.v:158$27 ($sub).
+  creating $macc model for $sub$rtl/adc_sample_ctrl.v:160$32 ($sub).
+  creating $macc model for $sub$rtl/adc_sample_ctrl.v:202$60 ($sub).
+  creating $macc model for $sub$rtl/adc_sample_ctrl.v:203$61 ($sub).
+  creating $alu model for $macc $sub$rtl/adc_sample_ctrl.v:203$61.
+  creating $alu model for $macc $sub$rtl/adc_sample_ctrl.v:202$60.
+  creating $alu model for $macc $sub$rtl/adc_sample_ctrl.v:160$32.
+  creating $alu model for $macc $sub$rtl/adc_sample_ctrl.v:158$27.
+  creating $alu model for $macc $sub$rtl/adc_sample_ctrl.v:133$17.
+  creating $alu model for $macc $sub$rtl/adc_sample_ctrl.v:132$16.
+  creating $alu model for $macc $sub$rtl/adc_sample_ctrl.v:131$15.
+  creating $alu model for $macc $sub$rtl/adc_sample_ctrl.v:130$14.
+  creating $alu model for $macc $sub$rtl/adc_sample_ctrl.v:128$13.
+  creating $alu model for $macc $sub$rtl/adc_sample_ctrl.v:127$12.
+  creating $alu model for $macc $add$rtl/adc_sample_ctrl.v:389$167.
+  creating $alu model for $macc $add$rtl/adc_sample_ctrl.v:380$165.
+  creating $alu model for $macc $add$rtl/adc_sample_ctrl.v:371$161.
+  creating $alu model for $macc $add$rtl/adc_sample_ctrl.v:370$160.
+  creating $alu model for $macc $add$rtl/adc_sample_ctrl.v:367$158.
+  creating $alu model for $macc $add$rtl/adc_sample_ctrl.v:366$157.
+  creating $alu model for $macc $add$rtl/adc_sample_ctrl.v:330$148.
+  creating $alu model for $macc $add$rtl/adc_sample_ctrl.v:327$147.
+  creating $alu model for $macc $add$rtl/adc_sample_ctrl.v:315$133.
+  creating $alu model for $macc $add$rtl/adc_sample_ctrl.v:288$125.
+  creating $alu model for $macc $add$rtl/adc_sample_ctrl.v:287$124.
+  creating $alu model for $macc $add$rtl/adc_sample_ctrl.v:272$116.
+  creating $alu model for $macc $add$rtl/adc_sample_ctrl.v:271$114.
+  creating $alu model for $ge$rtl/adc_sample_ctrl.v:158$28 ($ge): new $alu
+  creating $alu model for $ge$rtl/adc_sample_ctrl.v:160$33 ($ge): new $alu
+  creating $alu model for $gt$rtl/adc_sample_ctrl.v:157$26 ($gt): new $alu
+  creating $alu model for $gt$rtl/adc_sample_ctrl.v:159$31 ($gt): new $alu
+  creating $alu model for $gt$rtl/adc_sample_ctrl.v:169$39 ($gt): new $alu
+  creating $alu model for $gt$rtl/adc_sample_ctrl.v:172$43 ($gt): new $alu
+  creating $alu model for $gt$rtl/adc_sample_ctrl.v:214$65 ($gt): new $alu
+  creating $alu model for $gt$rtl/adc_sample_ctrl.v:216$70 ($gt): new $alu
+  creating $alu model for $gt$rtl/adc_sample_ctrl.v:217$72 ($gt): new $alu
+  creating $alu model for $gt$rtl/adc_sample_ctrl.v:218$75 ($gt): new $alu
+  creating $alu model for $lt$rtl/adc_sample_ctrl.v:135$18 ($lt): new $alu
+  creating $alu model for $lt$rtl/adc_sample_ctrl.v:136$19 ($lt): new $alu
+  creating $alu cell for $lt$rtl/adc_sample_ctrl.v:136$19: $auto$alumacc.cc:485:replace_alu$1001
+  creating $alu cell for $lt$rtl/adc_sample_ctrl.v:135$18: $auto$alumacc.cc:485:replace_alu$1012
+  creating $alu cell for $gt$rtl/adc_sample_ctrl.v:218$75: $auto$alumacc.cc:485:replace_alu$1023
+  creating $alu cell for $gt$rtl/adc_sample_ctrl.v:217$72: $auto$alumacc.cc:485:replace_alu$1028
+  creating $alu cell for $gt$rtl/adc_sample_ctrl.v:216$70: $auto$alumacc.cc:485:replace_alu$1033
+  creating $alu cell for $gt$rtl/adc_sample_ctrl.v:214$65: $auto$alumacc.cc:485:replace_alu$1038
+  creating $alu cell for $gt$rtl/adc_sample_ctrl.v:172$43: $auto$alumacc.cc:485:replace_alu$1043
+  creating $alu cell for $gt$rtl/adc_sample_ctrl.v:169$39: $auto$alumacc.cc:485:replace_alu$1048
+  creating $alu cell for $gt$rtl/adc_sample_ctrl.v:159$31: $auto$alumacc.cc:485:replace_alu$1053
+  creating $alu cell for $gt$rtl/adc_sample_ctrl.v:157$26: $auto$alumacc.cc:485:replace_alu$1058
+  creating $alu cell for $ge$rtl/adc_sample_ctrl.v:160$33: $auto$alumacc.cc:485:replace_alu$1063
+  creating $alu cell for $ge$rtl/adc_sample_ctrl.v:158$28: $auto$alumacc.cc:485:replace_alu$1072
+  creating $alu cell for $add$rtl/adc_sample_ctrl.v:271$114: $auto$alumacc.cc:485:replace_alu$1081
+  creating $alu cell for $add$rtl/adc_sample_ctrl.v:272$116: $auto$alumacc.cc:485:replace_alu$1084
+  creating $alu cell for $add$rtl/adc_sample_ctrl.v:287$124: $auto$alumacc.cc:485:replace_alu$1087
+  creating $alu cell for $add$rtl/adc_sample_ctrl.v:288$125: $auto$alumacc.cc:485:replace_alu$1090
+  creating $alu cell for $add$rtl/adc_sample_ctrl.v:315$133: $auto$alumacc.cc:485:replace_alu$1093
+  creating $alu cell for $add$rtl/adc_sample_ctrl.v:327$147: $auto$alumacc.cc:485:replace_alu$1096
+  creating $alu cell for $add$rtl/adc_sample_ctrl.v:330$148: $auto$alumacc.cc:485:replace_alu$1099
+  creating $alu cell for $add$rtl/adc_sample_ctrl.v:366$157: $auto$alumacc.cc:485:replace_alu$1102
+  creating $alu cell for $add$rtl/adc_sample_ctrl.v:367$158: $auto$alumacc.cc:485:replace_alu$1105
+  creating $alu cell for $add$rtl/adc_sample_ctrl.v:370$160: $auto$alumacc.cc:485:replace_alu$1108
+  creating $alu cell for $add$rtl/adc_sample_ctrl.v:371$161: $auto$alumacc.cc:485:replace_alu$1111
+  creating $alu cell for $add$rtl/adc_sample_ctrl.v:380$165: $auto$alumacc.cc:485:replace_alu$1114
+  creating $alu cell for $add$rtl/adc_sample_ctrl.v:389$167: $auto$alumacc.cc:485:replace_alu$1117
+  creating $alu cell for $sub$rtl/adc_sample_ctrl.v:127$12: $auto$alumacc.cc:485:replace_alu$1120
+  creating $alu cell for $sub$rtl/adc_sample_ctrl.v:128$13: $auto$alumacc.cc:485:replace_alu$1123
+  creating $alu cell for $sub$rtl/adc_sample_ctrl.v:130$14: $auto$alumacc.cc:485:replace_alu$1126
+  creating $alu cell for $sub$rtl/adc_sample_ctrl.v:131$15: $auto$alumacc.cc:485:replace_alu$1129
+  creating $alu cell for $sub$rtl/adc_sample_ctrl.v:132$16: $auto$alumacc.cc:485:replace_alu$1132
+  creating $alu cell for $sub$rtl/adc_sample_ctrl.v:133$17: $auto$alumacc.cc:485:replace_alu$1135
+  creating $alu cell for $sub$rtl/adc_sample_ctrl.v:158$27: $auto$alumacc.cc:485:replace_alu$1138
+  creating $alu cell for $sub$rtl/adc_sample_ctrl.v:160$32: $auto$alumacc.cc:485:replace_alu$1141
+  creating $alu cell for $sub$rtl/adc_sample_ctrl.v:202$60: $auto$alumacc.cc:485:replace_alu$1144
+  creating $alu cell for $sub$rtl/adc_sample_ctrl.v:203$61: $auto$alumacc.cc:485:replace_alu$1147
+  created 35 $alu and 0 $macc cells.
 
 3.13. Executing SHARE pass (SAT-based resource sharing).
+Found 2 cells in module adc_sample_ctrl that may be considered for resource sharing.
+  Analyzing resource sharing options for $memrd$\mem1$rtl/adc_sample_ctrl.v:369$159 ($memrd):
+    Found 1 activation_patterns using ctrl signal \load_sel.
+    No candidates found.
+  Analyzing resource sharing options for $memrd$\mem0$rtl/adc_sample_ctrl.v:365$156 ($memrd):
+    Found 1 activation_patterns using ctrl signal \load_sel.
+    No candidates found.
 
 3.14. Executing OPT pass (performing simple optimizations).
 
 3.14.1. Executing OPT_EXPR pass (perform const folding).
 Optimizing module adc_sample_ctrl.
-<suppressed ~7 debug messages>
 
 3.14.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\adc_sample_ctrl'.
@@ -470,7 +816,7 @@ Running muxtree optimizer on module \adc_sample_ctrl..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~7 debug messages>
+<suppressed ~31 debug messages>
 
 3.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \adc_sample_ctrl.
@@ -484,8 +830,8 @@ Removed a total of 0 cells.
 
 3.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \adc_sample_ctrl..
-Removed 2 unused cells and 6 unused wires.
-<suppressed ~3 debug messages>
+Removed 0 unused cells and 12 unused wires.
+<suppressed ~1 debug messages>
 
 3.14.8. Executing OPT_EXPR pass (perform const folding).
 Optimizing module adc_sample_ctrl.
@@ -498,7 +844,7 @@ Running muxtree optimizer on module \adc_sample_ctrl..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~7 debug messages>
+<suppressed ~31 debug messages>
 
 3.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \adc_sample_ctrl.
@@ -524,18 +870,50 @@ Optimizing module adc_sample_ctrl.
 Performed a total of 0 transformations.
 
 3.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
-Performed a total of 0 transformations.
+Performed a total of 12 transformations.
 
 3.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing adc_sample_ctrl.mem0 write port 0.
+  Analyzing adc_sample_ctrl.mem0 write port 1.
+  Analyzing adc_sample_ctrl.mem0 write port 2.
+  Analyzing adc_sample_ctrl.mem0 write port 3.
+  Analyzing adc_sample_ctrl.mem0 write port 4.
+  Analyzing adc_sample_ctrl.mem1 write port 0.
+  Analyzing adc_sample_ctrl.mem1 write port 1.
+  Analyzing adc_sample_ctrl.mem1 write port 2.
+  Analyzing adc_sample_ctrl.mem1 write port 3.
+  Analyzing adc_sample_ctrl.mem1 write port 4.
 
 3.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
 
 3.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\mem0'[0] in module `\adc_sample_ctrl': FF found, but with a mux select that doesn't seem to correspond to transparency logic.
+Checking read port `\mem1'[0] in module `\adc_sample_ctrl': FF found, but with a mux select that doesn't seem to correspond to transparency logic.
+Checking read port address `\mem0'[0] in module `\adc_sample_ctrl': merged address FF to cell.
+Checking read port address `\mem1'[0] in module `\adc_sample_ctrl': merged address FF to cell.
 
 3.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \adc_sample_ctrl..
 
 3.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+Consolidating write ports of memory adc_sample_ctrl.mem0 by address:
+  Merging ports 0, 1 (address 2'00).
+  Merging ports 0, 2 (address 2'00).
+Consolidating write ports of memory adc_sample_ctrl.mem0 by address:
+Consolidating write ports of memory adc_sample_ctrl.mem1 by address:
+  Merging ports 0, 1 (address 2'00).
+  Merging ports 0, 2 (address 2'00).
+Consolidating write ports of memory adc_sample_ctrl.mem1 by address:
+Consolidating write ports of memory adc_sample_ctrl.mem0 using sat-based resource sharing:
+  Checking group clocked with posedge \clk, width 12: ports 1, 2.
+  Common input cone for all EN signals: 6 cells.
+  Size of unconstrained SAT problem: 52 variables, 123 clauses
+  Merging port 2 into port 1.
+Consolidating write ports of memory adc_sample_ctrl.mem1 using sat-based resource sharing:
+  Checking group clocked with posedge \clk, width 12: ports 1, 2.
+  Common input cone for all EN signals: 6 cells.
+  Size of unconstrained SAT problem: 52 variables, 123 clauses
+  Merging port 2 into port 1.
 
 3.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
 Performed a total of 0 transformations.
@@ -552,28 +930,39 @@ Finding unused cells or wires in module \adc_sample_ctrl..
 
 3.17.1. Executing OPT_EXPR pass (perform const folding).
 Optimizing module adc_sample_ctrl.
-<suppressed ~16 debug messages>
+<suppressed ~64 debug messages>
 
 3.17.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\adc_sample_ctrl'.
-Removed a total of 0 cells.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
 
 3.17.3. Executing OPT_DFF pass (perform DFF optimizations).
 
 3.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \adc_sample_ctrl..
-Removed 0 unused cells and 10 unused wires.
+Removed 0 unused cells and 46 unused wires.
 <suppressed ~1 debug messages>
 
 3.17.5. Finished fast OPT passes.
 
 3.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \mem0 in module \adc_sample_ctrl:
+  created 4 $dff cells and 0 static cells of width 12.
+Extracted addr FF from read port 0 of adc_sample_ctrl.mem0: $\mem0$rdreg[0]
+  read interface: 1 $dff and 3 $mux cells.
+  write interface: 8 write mux blocks.
+Mapping memory \mem1 in module \adc_sample_ctrl:
+  created 4 $dff cells and 0 static cells of width 12.
+Extracted addr FF from read port 0 of adc_sample_ctrl.mem1: $\mem1$rdreg[0]
+  read interface: 1 $dff and 3 $mux cells.
+  write interface: 8 write mux blocks.
 
 3.19. Executing OPT pass (performing simple optimizations).
 
 3.19.1. Executing OPT_EXPR pass (perform const folding).
 Optimizing module adc_sample_ctrl.
-<suppressed ~1 debug messages>
+<suppressed ~20 debug messages>
 
 3.19.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\adc_sample_ctrl'.
@@ -583,19 +972,30 @@ Removed a total of 0 cells.
 Running muxtree optimizer on module \adc_sample_ctrl..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $auto$memory_share.cc:453:consolidate_wr_using_sat$1169: $0$memwr$\mem0$rtl/adc_sample_ctrl.v:326$10_EN[11:0]$95 [11] -> 1'1
+      Replacing known input bits on port B of cell $auto$memory_share.cc:453:consolidate_wr_using_sat$1177: $0$memwr$\mem1$rtl/adc_sample_ctrl.v:329$11_EN[11:0]$98 [11] -> 1'1
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~5 debug messages>
+<suppressed ~30 debug messages>
 
 3.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \adc_sample_ctrl.
-    Consolidated identical input bits for $pmux cell $procmux$136:
-      Old ports: A=3'000, B={ 1'0 $auto$wreduce.cc:455:run$377 [1:0] 9'010011000 }, Y=$procmux$136_Y
-      New ports: A=2'00, B={ $auto$wreduce.cc:455:run$377 [1:0] 6'101100 }, Y=$procmux$136_Y [1:0]
-      New connections: $procmux$136_Y [2] = 1'0
-    New ctrl vector for $pmux cell $procmux$136: { $procmux$105_CMP $procmux$143_CMP $procmux$140_CMP }
+    Consolidated identical input bits for $mux cell $procmux$619:
+      Old ports: A=3'000, B={ 1'0 $auto$wreduce.cc:455:run$987 [1:0] }, Y=$procmux$619_Y
+      New ports: A=2'00, B=$auto$wreduce.cc:455:run$987 [1:0], Y=$procmux$619_Y [1:0]
+      New connections: $procmux$619_Y [2] = 1'0
+    New ctrl vector for $pmux cell $procmux$649: $procmux$368_CMP
+    Consolidated identical input bits for $mux cell $ternary$rtl/adc_sample_ctrl.v:346$154:
+      Old ports: A=2'00, B=2'11, Y=$auto$wreduce.cc:455:run$988 [1:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:455:run$988 [0]
+      New connections: $auto$wreduce.cc:455:run$988 [1] = $auto$wreduce.cc:455:run$988 [0]
   Optimizing cells in module \adc_sample_ctrl.
-Performed a total of 2 changes.
+    Consolidated identical input bits for $pmux cell $procmux$611:
+      Old ports: A=3'000, B={ 1'0 $auto$wreduce.cc:455:run$987 [1:0] $procmux$619_Y 4'0100 $auto$wreduce.cc:455:run$986 [1:0] }, Y=$procmux$611_Y
+      New ports: A=2'00, B={ $auto$wreduce.cc:455:run$987 [1:0] $procmux$619_Y [1:0] 2'10 $auto$wreduce.cc:455:run$986 [1:0] }, Y=$procmux$611_Y [1:0]
+      New connections: $procmux$611_Y [2] = 1'0
+  Optimizing cells in module \adc_sample_ctrl.
+Performed a total of 4 changes.
 
 3.19.5. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\adc_sample_ctrl'.
@@ -604,12 +1004,22 @@ Removed a total of 0 cells.
 3.19.6. Executing OPT_SHARE pass.
 
 3.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $auto$ff.cc:266:slice$968 ($sdffe) from module adc_sample_ctrl (D = $procmux$649_Y, Q = \adc_ch).
+Adding EN signal on $auto$ff.cc:266:slice$938 ($sdffe) from module adc_sample_ctrl (D = $add$rtl/adc_sample_ctrl.v:287$124_Y, Q = \srv0).
+Adding EN signal on $auto$ff.cc:266:slice$930 ($sdffe) from module adc_sample_ctrl (D = $add$rtl/adc_sample_ctrl.v:288$125_Y, Q = \srv1).
+Adding EN signal on $auto$ff.cc:266:slice$892 ($sdffe) from module adc_sample_ctrl (D = \pick_ch, Q = \cur_ch).
+Adding EN signal on $auto$ff.cc:266:slice$876 ($sdffe) from module adc_sample_ctrl (D = \pick_ch, Q = \last_start_ch).
+Adding SRST signal on $\mem0$rdreg[0] ($dff) from module adc_sample_ctrl (D = $auto$rtlil.cc:2468:Mux$1154, Q = $\mem0$rdreg[0]$q, rval = 2'00).
+Adding SRST signal on $\mem1$rdreg[0] ($dff) from module adc_sample_ctrl (D = $auto$rtlil.cc:2468:Mux$1159, Q = $\mem1$rdreg[0]$q, rval = 2'00).
 
 3.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \adc_sample_ctrl..
+Removed 8 unused cells and 38 unused wires.
+<suppressed ~9 debug messages>
 
 3.19.9. Executing OPT_EXPR pass (perform const folding).
 Optimizing module adc_sample_ctrl.
+<suppressed ~5 debug messages>
 
 3.19.10. Rerunning OPT passes. (Maybe there is more to do..)
 
@@ -619,27 +1029,44 @@ Running muxtree optimizer on module \adc_sample_ctrl..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~5 debug messages>
+<suppressed ~24 debug messages>
 
 3.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \adc_sample_ctrl.
-Performed a total of 0 changes.
+    New input vector for $reduce_and cell $auto$opt_dff.cc:220:make_patterns_logic$1328: { $auto$opt_dff.cc:194:make_patterns_logic$879 $auto$opt_dff.cc:194:make_patterns_logic$877 \pick_valid }
+    New input vector for $reduce_and cell $auto$opt_dff.cc:220:make_patterns_logic$1325: { $auto$opt_dff.cc:194:make_patterns_logic$879 $auto$opt_dff.cc:194:make_patterns_logic$877 \pick_valid }
+    New input vector for $reduce_and cell $auto$opt_dff.cc:220:make_patterns_logic$1322: { $auto$opt_dff.cc:194:make_patterns_logic$879 $auto$opt_dff.cc:194:make_patterns_logic$877 \pick_ch \pick_valid }
+    New input vector for $reduce_and cell $auto$opt_dff.cc:220:make_patterns_logic$1319: { $auto$rtlil.cc:2371:Not$1317 $auto$opt_dff.cc:194:make_patterns_logic$879 $auto$opt_dff.cc:194:make_patterns_logic$877 \pick_valid }
+    New input vector for $reduce_and cell $auto$opt_dff.cc:220:make_patterns_logic$1314: { $auto$opt_dff.cc:194:make_patterns_logic$1311 $auto$opt_dff.cc:194:make_patterns_logic$973 $auto$opt_dff.cc:194:make_patterns_logic$953 $auto$opt_dff.cc:194:make_patterns_logic$877 }
+  Optimizing cells in module \adc_sample_ctrl.
+Performed a total of 5 changes.
 
 3.19.13. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\adc_sample_ctrl'.
-Removed a total of 0 cells.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
 
 3.19.14. Executing OPT_SHARE pass.
 
 3.19.15. Executing OPT_DFF pass (perform DFF optimizations).
-Setting constant 0-bit at position 2 on $auto$ff.cc:266:slice$329 ($sdffe) from module adc_sample_ctrl.
+Adding EN signal on $memory\mem1[3]$1251 ($dff) from module adc_sample_ctrl (D = $auto$rtlil.cc:2468:Mux$1175, Q = \mem1[3]).
+Adding EN signal on $memory\mem1[2]$1249 ($dff) from module adc_sample_ctrl (D = $memory\mem1$wrmux[2][1][0]$y$1299, Q = \mem1[2]).
+Adding EN signal on $memory\mem1[1]$1247 ($dff) from module adc_sample_ctrl (D = $memory\mem1$wrmux[1][1][0]$y$1287, Q = \mem1[1]).
+Adding EN signal on $memory\mem1[0]$1245 ($dff) from module adc_sample_ctrl (D = $memory\mem1$wrmux[0][1][0]$y$1275, Q = \mem1[0]).
+Adding EN signal on $memory\mem0[3]$1184 ($dff) from module adc_sample_ctrl (D = $auto$rtlil.cc:2468:Mux$1167, Q = \mem0[3]).
+Adding EN signal on $memory\mem0[2]$1182 ($dff) from module adc_sample_ctrl (D = $memory\mem0$wrmux[2][1][0]$y$1234, Q = \mem0[2]).
+Adding EN signal on $memory\mem0[1]$1180 ($dff) from module adc_sample_ctrl (D = $memory\mem0$wrmux[1][1][0]$y$1222, Q = \mem0[1]).
+Adding EN signal on $memory\mem0[0]$1178 ($dff) from module adc_sample_ctrl (D = $memory\mem0$wrmux[0][1][0]$y$1210, Q = \mem0[0]).
+Setting constant 0-bit at position 2 on $auto$ff.cc:266:slice$950 ($sdffe) from module adc_sample_ctrl.
 
 3.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \adc_sample_ctrl..
+Removed 3 unused cells and 6 unused wires.
+<suppressed ~4 debug messages>
 
 3.19.17. Executing OPT_EXPR pass (perform const folding).
 Optimizing module adc_sample_ctrl.
-<suppressed ~1 debug messages>
+<suppressed ~13 debug messages>
 
 3.19.18. Rerunning OPT passes. (Maybe there is more to do..)
 
@@ -649,7 +1076,7 @@ Running muxtree optimizer on module \adc_sample_ctrl..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~5 debug messages>
+<suppressed ~22 debug messages>
 
 3.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \adc_sample_ctrl.
@@ -662,14 +1089,50 @@ Removed a total of 0 cells.
 3.19.22. Executing OPT_SHARE pass.
 
 3.19.23. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:266:slice$1348 ($dffe) from module adc_sample_ctrl (D = $auto$rtlil.cc:2468:Mux$1167, Q = \mem0[0], rval = 12'000000000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1345 ($dffe) from module adc_sample_ctrl (D = $auto$rtlil.cc:2468:Mux$1167, Q = \mem0[1], rval = 12'000000000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1342 ($dffe) from module adc_sample_ctrl (D = $auto$rtlil.cc:2468:Mux$1167, Q = \mem0[2], rval = 12'000000000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1338 ($dffe) from module adc_sample_ctrl (D = $auto$rtlil.cc:2468:Mux$1175, Q = \mem1[0], rval = 12'000000000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1335 ($dffe) from module adc_sample_ctrl (D = $auto$rtlil.cc:2468:Mux$1175, Q = \mem1[1], rval = 12'000000000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1332 ($dffe) from module adc_sample_ctrl (D = $auto$rtlil.cc:2468:Mux$1175, Q = \mem1[2], rval = 12'000000000000).
 
 3.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \adc_sample_ctrl..
+Removed 6 unused cells and 12 unused wires.
+<suppressed ~7 debug messages>
 
 3.19.25. Executing OPT_EXPR pass (perform const folding).
 Optimizing module adc_sample_ctrl.
 
-3.19.26. Finished OPT passes. (There is nothing left to do.)
+3.19.26. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.19.27. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \adc_sample_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~16 debug messages>
+
+3.19.28. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \adc_sample_ctrl.
+Performed a total of 0 changes.
+
+3.19.29. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\adc_sample_ctrl'.
+Removed a total of 0 cells.
+
+3.19.30. Executing OPT_SHARE pass.
+
+3.19.31. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.19.32. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \adc_sample_ctrl..
+
+3.19.33. Executing OPT_EXPR pass (perform const folding).
+Optimizing module adc_sample_ctrl.
+
+3.19.34. Finished OPT passes. (There is nothing left to do.)
 
 3.20. Executing TECHMAP pass (map to technology primitives).
 
@@ -702,57 +1165,61 @@ Generating RTLIL representation for module `\_90_lut'.
 Successfully finished Verilog frontend.
 
 3.20.2. Continuing TECHMAP pass.
-Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_90_alu for cells of type $alu.
-Using template $paramod$c3cd1564c35d873179656addd6052d7ea8b6d991\_90_alu for cells of type $alu.
-Using template $paramod$fa8d9e4c2749d63ae521a69564d54ead1ad1232d\_90_alu for cells of type $alu.
-Using extmapper simplemap for cells of type $not.
-Using extmapper simplemap for cells of type $sdff.
-Using extmapper simplemap for cells of type $reduce_and.
-Using extmapper simplemap for cells of type $or.
-Using extmapper simplemap for cells of type $logic_and.
-Using template $paramod$2af30114e9bd4ccb04dad757b3f0a8f6bf0615b0\_90_alu for cells of type $alu.
+Using template $paramod$78e969f2586efcf3a5b0b0440bcca0db83d5cca2\_90_alu for cells of type $alu.
+Using template $paramod$3ef7d3dd227da7627a99c5e5a6a4deb817573e39\_90_alu for cells of type $alu.
 Using extmapper simplemap for cells of type $logic_not.
-Using extmapper simplemap for cells of type $ne.
-Using extmapper simplemap for cells of type $logic_or.
-Using template $paramod$c5c783b17ab1d780abfad8cfe6563a0a7b47a3b0\_90_pmux for cells of type $pmux.
-Using extmapper simplemap for cells of type $sdffe.
 Using extmapper simplemap for cells of type $eq.
-Using template $paramod$97565c3687be688407d1272a293bd9d0ae6852dc\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $logic_and.
+Using template $paramod$79fc7abbb3333dbd5736999d565fd903198fb1eb\_90_alu for cells of type $alu.
 Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $or.
 Using extmapper simplemap for cells of type $reduce_bool.
 Using extmapper simplemap for cells of type $and.
-Using extmapper simplemap for cells of type $xor.
-Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
-Using extmapper simplemap for cells of type $pos.
-Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $sdffce.
+Using template $paramod$2af30114e9bd4ccb04dad757b3f0a8f6bf0615b0\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $sdff.
 Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$175e67c02b86e96b1288b9dc100122520d7240d8\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $dffe.
+Using template $paramod$d629d85c8826a74239b9178d1930215a43b0ceb0\_90_pmux for cells of type $pmux.
+Using template $paramod$068ad458e7761d78e5eed8238508872e7b0aef95\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
 No more expansions possible.
-<suppressed ~999 debug messages>
+<suppressed ~1367 debug messages>
 
 3.21. Executing OPT pass (performing simple optimizations).
 
 3.21.1. Executing OPT_EXPR pass (perform const folding).
 Optimizing module adc_sample_ctrl.
-<suppressed ~570 debug messages>
+<suppressed ~644 debug messages>
 
 3.21.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\adc_sample_ctrl'.
-<suppressed ~216 debug messages>
-Removed a total of 72 cells.
+<suppressed ~258 debug messages>
+Removed a total of 86 cells.
 
 3.21.3. Executing OPT_DFF pass (perform DFF optimizations).
 
 3.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \adc_sample_ctrl..
-Removed 128 unused cells and 635 unused wires.
-<suppressed ~129 debug messages>
+Removed 112 unused cells and 1191 unused wires.
+<suppressed ~113 debug messages>
 
 3.21.5. Finished fast OPT passes.
 
 3.22. Executing ABC pass (technology mapping using ABC).
 
 3.22.1. Extracting gate netlist of module `\adc_sample_ctrl' to `<abc-temp-dir>/input.blif'..
-Extracted 336 gates and 411 wires to a netlist network with 73 inputs and 84 outputs.
+Extracted 548 gates and 738 wires to a netlist network with 188 inputs and 145 outputs.
 
 3.22.1.1. Executing ABC.
 Running ABC command: "berkeley-abc" -s -f <abc-temp-dir>/abc.script 2>&1
@@ -767,38 +1234,38 @@ ABC: + map
 ABC: + write_blif <abc-temp-dir>/output.blif 
 
 3.22.1.2. Re-integrating ABC results.
-ABC RESULTS:              XNOR cells:       10
-ABC RESULTS:             ORNOT cells:       21
-ABC RESULTS:               NOR cells:        9
-ABC RESULTS:               MUX cells:        5
-ABC RESULTS:               NOT cells:       13
-ABC RESULTS:                OR cells:       15
-ABC RESULTS:              NAND cells:       22
-ABC RESULTS:            ANDNOT cells:       80
+ABC RESULTS:             ORNOT cells:       20
+ABC RESULTS:              XNOR cells:       13
+ABC RESULTS:               MUX cells:       91
+ABC RESULTS:               NOR cells:       17
+ABC RESULTS:               NOT cells:       21
+ABC RESULTS:                OR cells:       42
+ABC RESULTS:              NAND cells:       20
+ABC RESULTS:            ANDNOT cells:      118
 ABC RESULTS:               AND cells:       41
-ABC RESULTS:               XOR cells:       79
-ABC RESULTS:        internal signals:      254
-ABC RESULTS:           input signals:       73
-ABC RESULTS:          output signals:       84
+ABC RESULTS:               XOR cells:       83
+ABC RESULTS:        internal signals:      405
+ABC RESULTS:           input signals:      188
+ABC RESULTS:          output signals:      145
 Removing temp directory.
 
 3.23. Executing OPT pass (performing simple optimizations).
 
 3.23.1. Executing OPT_EXPR pass (perform const folding).
 Optimizing module adc_sample_ctrl.
-<suppressed ~2 debug messages>
+<suppressed ~24 debug messages>
 
 3.23.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\adc_sample_ctrl'.
-<suppressed ~3 debug messages>
-Removed a total of 1 cells.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
 
 3.23.3. Executing OPT_DFF pass (perform DFF optimizations).
 
 3.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \adc_sample_ctrl..
-Removed 1 unused cells and 274 unused wires.
-<suppressed ~5 debug messages>
+Removed 2 unused cells and 524 unused wires.
+<suppressed ~21 debug messages>
 
 3.23.5. Finished fast OPT passes.
 
@@ -815,26 +1282,28 @@ Removed 0 unused modules.
 
 === adc_sample_ctrl ===
 
-   Number of wires:                260
-   Number of wire bits:            462
-   Number of public wires:          24
-   Number of public wire bits:     108
+   Number of wires:                462
+   Number of wire bits:            743
+   Number of public wires:          43
+   Number of public wire bits:     208
    Number of memories:               0
    Number of memory bits:            0
    Number of processes:              0
-   Number of cells:                378
-     $_ANDNOT_                      79
+   Number of cells:                648
+     $_ANDNOT_                     117
      $_AND_                         41
-     $_MUX_                          5
-     $_NAND_                        22
-     $_NOR_                          9
-     $_NOT_                         12
-     $_ORNOT_                       21
-     $_OR_                          15
-     $_SDFFE_PP0P_                  84
-     $_SDFF_PP0_                     1
-     $_XNOR_                        10
-     $_XOR_                         79
+     $_DFFE_PP_                     24
+     $_MUX_                         91
+     $_NAND_                        20
+     $_NOR_                         17
+     $_NOT_                         19
+     $_ORNOT_                       20
+     $_OR_                          42
+     $_SDFFCE_PN0P_                 72
+     $_SDFFE_PP0P_                  85
+     $_SDFF_PP0_                     5
+     $_XNOR_                        13
+     $_XOR_                         82
 
 3.26. Executing CHECK pass (checking for obvious problems).
 Checking module adc_sample_ctrl...
@@ -855,27 +1324,29 @@ Dumping module `\adc_sample_ctrl'.
 
 === adc_sample_ctrl ===
 
-   Number of wires:                260
-   Number of wire bits:            462
-   Number of public wires:          24
-   Number of public wire bits:     108
+   Number of wires:                462
+   Number of wire bits:            743
+   Number of public wires:          43
+   Number of public wire bits:     208
    Number of memories:               0
    Number of memory bits:            0
    Number of processes:              0
-   Number of cells:                378
-     $_ANDNOT_                      79
+   Number of cells:                648
+     $_ANDNOT_                     117
      $_AND_                         41
-     $_MUX_                          5
-     $_NAND_                        22
-     $_NOR_                          9
-     $_NOT_                         12
-     $_ORNOT_                       21
-     $_OR_                          15
-     $_SDFFE_PP0P_                  84
-     $_SDFF_PP0_                     1
-     $_XNOR_                        10
-     $_XOR_                         79
+     $_DFFE_PP_                     24
+     $_MUX_                         91
+     $_NAND_                        20
+     $_NOR_                         17
+     $_NOT_                         19
+     $_ORNOT_                       20
+     $_OR_                          42
+     $_SDFFCE_PN0P_                 72
+     $_SDFFE_PP0P_                  85
+     $_SDFF_PP0_                     5
+     $_XNOR_                        13
+     $_XOR_                         82
 
-End of script. Logfile hash: cd02041dab, CPU: user 0.34s system 0.01s, MEM: 20.32 MB peak
+End of script. Logfile hash: 4a3b9104b4, CPU: user 0.68s system 0.01s, MEM: 26.24 MB peak
 Yosys 0.23 (git sha1 7ce5011c24b)
-Time spent: 23% 23x opt_expr (0 sec), 15% 1x abc (0 sec), ...
+Time spent: 26% 27x opt_expr (0 sec), 14% 24x opt_clean (0 sec), ...

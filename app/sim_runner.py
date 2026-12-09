@@ -1,8 +1,9 @@
-"""Compile the in-repo sample with Icarus Verilog and run it with vvp.
+"""Compile the in-repo samples with Icarus Verilog and run them with vvp.
 
-The FastAPI layer calls :func:`run_sample`; the offline scenario script
-(scripts/verify_scenarios.py) imports it too, so the API and the delivered
-verification use exactly the same execution/parsing path.
+The FastAPI layer calls :func:`run_sample` (canonical two-channel sample) and
+:func:`run_skew` (optional skewed reader-stall corner); the offline scenario
+script (scripts/verify_scenarios.py) imports them too, so the API and the
+delivered verification use exactly the same execution/parsing path.
 """
 
 from __future__ import annotations
@@ -21,7 +22,9 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 RTL_TOP = REPO_ROOT / "rtl" / "adc_sample_ctrl.v"
 ADC_MODEL = REPO_ROOT / "sim" / "adc_model.v"
 TB_SAMPLE = REPO_ROOT / "sim" / "tb_sample.v"
+TB_SKEW = REPO_ROOT / "sim" / "tb_skew.v"
 SOURCE_FILES = [RTL_TOP, ADC_MODEL, TB_SAMPLE]
+SKEW_SOURCE_FILES = [RTL_TOP, ADC_MODEL, TB_SKEW]
 
 # Local, user-local toolchain prefix used when the environment has no
 # system-wide iverilog/yosys (the sandbox where this repo was built).  In the
@@ -92,10 +95,15 @@ def _tool_env() -> dict[str, str]:
     return env
 
 
-def run_sample(adc_delay: int, reader_stall: int, timeout_sec: int = 120,
-               keep_workdir: bool = False) -> dict[str, Any]:
-    """Compile and run tb_sample with the given parameters; return parsed result."""
-    for src in SOURCE_FILES:
+def _compile_and_run(
+    sources: list[Path],
+    plusargs: list[str],
+    adc_delay: int,
+    reader_stall: int,
+    scenario: str,
+    timeout_sec: int,
+) -> dict[str, Any]:
+    for src in sources:
         if not src.exists():
             raise SimToolError(f"missing source file: {src}")
 
@@ -104,10 +112,10 @@ def run_sample(adc_delay: int, reader_stall: int, timeout_sec: int = 120,
 
     workdir = Path(tempfile.mkdtemp(prefix="adc_sample_", dir=str(REPO_ROOT / "build")
                                     if (REPO_ROOT / "build").is_dir() else None))
-    vvp_path = workdir / "sample.vvp"
+    vvp_path = workdir / f"{scenario}.vvp"
 
     compile_cmd = [iverilog, "-g2012", "-Wall", "-o", str(vvp_path),
-                   *[str(p) for p in SOURCE_FILES]]
+                   *[str(p) for p in sources]]
     started = time.monotonic()
     try:
         cp = subprocess.run(compile_cmd, capture_output=True, text=True,
@@ -118,9 +126,7 @@ def run_sample(adc_delay: int, reader_stall: int, timeout_sec: int = 120,
     if cp.returncode != 0 or not vvp_path.exists():
         raise SimCompileError(compile_cmd, cp.stderr, cp.stdout)
 
-    run_cmd = [vvp, str(vvp_path),
-               f"+adc_delay={int(adc_delay)}",
-               f"+reader_stall={int(reader_stall)}"]
+    run_cmd = [vvp, str(vvp_path), *plusargs]
     try:
         rp = subprocess.run(run_cmd, capture_output=True, text=True,
                             timeout=timeout_sec, env=_tool_env())
@@ -138,8 +144,26 @@ def run_sample(adc_delay: int, reader_stall: int, timeout_sec: int = 120,
         "run_stderr": rp.stderr.strip(),
         "returncode": rp.returncode,
         "elapsed_sec": round(elapsed, 3),
-        "workdir": str(workdir) if keep_workdir else None,
+        "workdir": None,
     }
-    if not keep_workdir:
-        shutil.rmtree(workdir, ignore_errors=True)
+    shutil.rmtree(workdir, ignore_errors=True)
     return result
+
+
+def run_sample(adc_delay: int, reader_stall: int, timeout_sec: int = 120,
+               keep_workdir: bool = False) -> dict[str, Any]:
+    """Compile and run tb_sample with the given parameters; return parsed result."""
+    return _compile_and_run(
+        SOURCE_FILES,
+        [f"+adc_delay={int(adc_delay)}", f"+reader_stall={int(reader_stall)}"],
+        adc_delay, reader_stall, "sample", timeout_sec,
+    )
+
+
+def run_skew(adc_delay: int, skew_stall: int, timeout_sec: int = 120) -> dict[str, Any]:
+    """Compile and run tb_skew (skewed reader-stall corner); return parsed result."""
+    return _compile_and_run(
+        SKEW_SOURCE_FILES,
+        [f"+adc_delay={int(adc_delay)}", f"+skew_stall={int(skew_stall)}"],
+        adc_delay, skew_stall, "skew_stall", timeout_sec,
+    )

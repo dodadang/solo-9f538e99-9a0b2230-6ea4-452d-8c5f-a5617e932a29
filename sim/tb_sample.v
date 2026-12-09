@@ -174,6 +174,9 @@ module tb_sample;
     integer n_ack0, n_ack1;
     integer n_deliv;
     integer n_disc_obs;
+    integer n_disc_expect;   // rule-derived: first strobe + every channel switch
+    reg     last_strobe_ch;
+    reg     any_strobe;
     integer cseq;
     integer open_seq;
     integer open_ch;
@@ -183,7 +186,9 @@ module tb_sample;
 
     initial begin
         cyc = 0; n_ack0 = 0; n_ack1 = 0; n_deliv = 0;
-        n_disc_obs = 0; cseq = 0; open_seq = 0; open_ch = 0;
+        n_disc_obs = 0; n_disc_expect = 0; any_strobe = 1'b0;
+        last_strobe_ch = 1'b0;
+        cseq = 0; open_seq = 0; open_ch = 0;
         open_disc = 0; finish_ctr = 0; finished = 1'b0;
     end
 
@@ -217,6 +222,12 @@ module tb_sample;
             open_seq  = cseq;
             open_ch   = adc_ch;
             open_disc = (dut.fsm_state == 3'd1) ? 1 : 0;
+            // Rule reference: the first strobe after reset and every channel
+            // switch must discard; same-channel consecutive strobes must not.
+            if (!any_strobe || (adc_ch != last_strobe_ch))
+                n_disc_expect = n_disc_expect + 1;
+            any_strobe     = 1'b1;
+            last_strobe_ch = adc_ch;
             $display("@@CSTART seq=%0d ch=%0d cyc=%0d disc=%0d",
                      cseq, adc_ch, cyc, open_disc);
         end
@@ -240,13 +251,19 @@ module tb_sample;
             finish_ctr = finish_ctr + 1;
             if (finish_ctr >= 6 && !finished) begin
                 finished = 1'b1;
+                // Rule-based discard expectation: the sticky scheduler serves
+                // each channel's back-to-back burst as one run, so only the
+                // reset's first strobe and the single ch0->ch1 switch discard
+                // a sample (2 total).  Same-channel consecutive conversions
+                // never discard.
                 $display("@@CHECK name=ack_each_channel_2 pass=%0d detail=ack0=%0d,ack1=%0d",
                          (n_ack0 == 2 && n_ack1 == 2) ? 1 : 0, n_ack0, n_ack1);
                 $display("@@CHECK name=four_deliveries pass=%0d detail=deliv=%0d",
                          (n_deliv == 4) ? 1 : 0, n_deliv);
-                $display("@@CHECK name=four_discards pass=%0d detail=disc_obs=%0d,dut_disc=%0d",
-                         (n_disc_obs == 4 && dut.discard_count == 16'd4) ? 1 : 0,
-                         n_disc_obs, dut.discard_count);
+                $display("@@CHECK name=discard_rule pass=%0d detail=disc_obs=%0d,expect=%0d,dut_disc=%0d",
+                         (n_disc_obs == n_disc_expect &&
+                          dut.discard_count == n_disc_expect[15:0]) ? 1 : 0,
+                         n_disc_obs, n_disc_expect, dut.discard_count);
                 $display("@@CHECK name=no_pending_queues pass=%0d detail=a0s0=%0d/%0d,a1s1=%0d/%0d",
                          (dut.acc0 == dut.srv0 && dut.acc1 == dut.srv1) ? 1 : 0,
                          dut.acc0, dut.srv0, dut.acc1, dut.srv1);

@@ -48,7 +48,7 @@ module tb_asym;
     wire [DATA_W-1:0] adc_data;
     wire              adc_valid;
 
-    adc_sample_ctrl #(.DATA_W(DATA_W), .Q_DEPTH(8)) dut (
+    adc_sample_ctrl #(.DATA_W(DATA_W), .Q_DEPTH(4)) dut (
         .clk(clk), .rst(rst),
         .req_valid(req_valid), .req_ready(req_ready),
         .rd_data(rd_data), .rd_ch(rd_ch), .rd_valid(rd_valid), .rd_ready(rd_ready),
@@ -135,14 +135,16 @@ module tb_asym;
     integer cyc;
     integer n_ack0, n_ack1;
     integer n_deliv, n_deliv_ch0, n_deliv_ch1;
-    integer n_disc_obs;
+    integer n_disc_obs, n_disc_expect;
+    reg     last_strobe_ch, any_strobe;
     integer cseq, open_seq, open_ch, open_disc;
     integer finish_ctr;
     reg finished;
 
     initial begin
         cyc = 0; n_ack0 = 0; n_ack1 = 0; n_deliv = 0;
-        n_deliv_ch0 = 0; n_deliv_ch1 = 0; n_disc_obs = 0;
+        n_deliv_ch0 = 0; n_deliv_ch1 = 0; n_disc_obs = 0; n_disc_expect = 0;
+        any_strobe = 1'b0; last_strobe_ch = 1'b0;
         cseq = 0; open_seq = 0; open_ch = 0; open_disc = 0;
         finish_ctr = 0; finished = 1'b0;
     end
@@ -172,6 +174,10 @@ module tb_asym;
             cseq = cseq + 1;
             open_seq = cseq; open_ch = adc_ch;
             open_disc = (dut.fsm_state == 3'd1) ? 1 : 0;
+            if (!any_strobe || (adc_ch != last_strobe_ch))
+                n_disc_expect = n_disc_expect + 1;
+            any_strobe     = 1'b1;
+            last_strobe_ch = adc_ch;
             $display("@@CSTART seq=%0d ch=%0d cyc=%0d disc=%0d",
                      cseq, adc_ch, cyc, open_disc);
         end
@@ -196,19 +202,21 @@ module tb_asym;
             finish_ctr = finish_ctr + 1;
             if (finish_ctr >= 6 && !finished) begin
                 finished = 1'b1;
-                // Expected discard sequence for this traffic/order:
-                //  ch0 first strobe (1); ch0->ch1 switch (2);
-                //  ch1->ch0 (3); ch0->ch1 (4); ch1->ch0 (5).
-                // The consecutive ch0 pair after ch0's first delivery is the
-                // same channel and needs no discard.
+                // With the sticky scheduler the discard rule yields:
+                //  ch0 first strobe (1); ch0->ch1 switch when the ch1 burst
+                //  starts (2).  The four ch0 conversions and the two ch1
+                //  conversions are each one same-channel run, so there is no
+                //  ch1->ch0 return switch (ch1 arrives only after the ch0
+                //  burst drained) and no further discards.
                 $display("@@CHECK name=asym_acks pass=%0d detail=ack0=%0d,ack1=%0d",
                          (n_ack0 == 4 && n_ack1 == 2) ? 1 : 0, n_ack0, n_ack1);
                 $display("@@CHECK name=asym_deliveries pass=%0d detail=ch0=%0d,ch1=%0d",
                          (n_deliv_ch0 == 4 && n_deliv_ch1 == 2) ? 1 : 0,
                          n_deliv_ch0, n_deliv_ch1);
-                $display("@@CHECK name=asym_discards_five pass=%0d detail=disc=%0d,dut=%0d",
-                         (n_disc_obs == 5 && dut.discard_count == 16'd5) ? 1 : 0,
-                         n_disc_obs, dut.discard_count);
+                $display("@@CHECK name=asym_discard_rule pass=%0d detail=disc=%0d,expect=%0d,dut=%0d",
+                         (n_disc_obs == n_disc_expect &&
+                          dut.discard_count == n_disc_expect[15:0]) ? 1 : 0,
+                         n_disc_obs, n_disc_expect, dut.discard_count);
                 $display("@@CHECK name=asym_no_pending pass=%0d detail=a0s0=%0d/%0d,a1s1=%0d/%0d",
                          (dut.acc0 == dut.srv0 && dut.acc1 == dut.srv1) ? 1 : 0,
                          dut.acc0, dut.srv0, dut.acc1, dut.srv1);

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Evaluate a Yosys synthesis log for unexpected inferred latches.
 
-Exits 0 when the log shows a successful run with no latch cells and no
-"latch inferred" warnings; exits 1 otherwise.  Stdlib only.
+Exits 0 when the log shows a successful run with no latch cells, no
+"latch inferred" warnings and a cell count within the default-parameter
+area budget; exits 1 otherwise.  Stdlib only.
 
-Usage: python3 scripts/check_latches.py reports/yosys_synth.log
+Usage: python3 scripts/check_latches.py reports/yosys_synth.log [cell_budget]
 """
 
 from __future__ import annotations
@@ -12,6 +13,9 @@ from __future__ import annotations
 import re
 import sys
 from pathlib import Path
+
+# Cell budget for the default parameterization (DATA_W=12, Q_DEPTH=4).
+DEFAULT_CELL_BUDGET = 750
 
 # Cell names emitted by Yosys stat for level-sensitive storage.
 LATCH_CELL_RE = re.compile(r"^\s*(\$latch(?:\$[^\s]*)?|\$_DLATCH_[A-Z0-9_]*)\s+(\d+)\s*$",
@@ -21,9 +25,12 @@ LATCH_CELL_RE = re.compile(r"^\s*(\$latch(?:\$[^\s]*)?|\$_DLATCH_[A-Z0-9_]*)\s+(
 LATCH_WARN_RE = re.compile(r"latch\s+inferred", re.IGNORECASE)
 NO_LATCH_RE = re.compile(r"no\s+latch\s+inferred", re.IGNORECASE)
 ERROR_RE = re.compile(r"^ERROR:", re.MULTILINE)
+# Final stat header, e.g. "=== adc_sample_ctrl ===\n   Number of cells:    512".
+TOTAL_CELL_RE = re.compile(r"Number of cells:\s+(\d+)")
 
 
 def main(log_path: str) -> int:
+    cell_budget = int(sys.argv[2]) if len(sys.argv) > 2 else DEFAULT_CELL_BUDGET
     text = Path(log_path).read_text(encoding="utf-8", errors="replace")
 
     # Cell statistics are printed both by `synth` internally and by the
@@ -40,6 +47,9 @@ def main(log_path: str) -> int:
     for line in text.splitlines():
         if LATCH_WARN_RE.search(line) and not NO_LATCH_RE.search(line):
             warnings.append(line.strip())
+
+    total_cell_matches = TOTAL_CELL_RE.findall(stat_text)
+    total_cells = int(total_cell_matches[-1]) if total_cell_matches else None
 
     print("== Yosys latch check ==")
     if errors:
@@ -68,17 +78,27 @@ def main(log_path: str) -> int:
     for name, n in dff:
         print(f"    {name}: {n}")
 
+    if total_cells is None:
+        print("[FAIL] could not find 'Number of cells' in final stat block")
+    else:
+        within = total_cells <= cell_budget
+        print(f"[{'PASS' if within else 'FAIL'}] total cells {total_cells} "
+              f"within budget {cell_budget}")
+
     if "End of script." not in text:
         print("[FAIL] Yosys log does not end with 'End of script.' (run may have aborted)")
         return 1
 
-    ok = not errors and latch_cell_count == 0 and not warnings
-    print("RESULT:", "PASS — no unexpected latches" if ok else "FAIL — latches/errors found")
+    ok = (not errors and latch_cell_count == 0 and not warnings
+          and total_cells is not None and total_cells <= cell_budget)
+    print("RESULT:", "PASS — no unexpected latches, within cell budget" if ok
+          else "FAIL — latches/errors/area-budget found")
     return 0 if ok else 1
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3):
         print(__doc__)
         sys.exit(2)
     sys.exit(main(sys.argv[1]))
+

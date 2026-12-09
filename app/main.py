@@ -25,6 +25,7 @@ from .sim_runner import (
     SimToolError,
     find_tool,
     run_sample,
+    run_skew,
     tool_version,
 )
 
@@ -68,8 +69,14 @@ pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;overflow:aut
 </div>
 <div class="card">
 <h2>快速试跑（本页表单）</h2>
+<label>场景 scenario：
+<select id="sc">
+<option value="sample" selected>sample（两路各两笔，旧默认场景）</option>
+<option value="skew_stall">skew_stall（偏斜停收：电压连提 4 笔 + 电流起点后 22 拍 1 笔）</option>
+</select></label><br><br>
 <label>ADC 回报延时 adc_delay = <input id="d" type="number" value="4" min="0" max="200"></label><br><br>
 <label>读端停顿 reader_stall = <input id="s" type="number" value="2" min="0" max="200"></label><br><br>
+<label>偏斜停收拍数 skew_stall = <input id="ss" type="number" value="36" min="0" max="200"></label><br><br>
 <button onclick="run()">提交运行</button>
 <pre id="out">等待提交…</pre>
 </div>
@@ -82,10 +89,12 @@ pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;overflow:aut
 async function run(){
   const d=parseInt(document.getElementById('d').value||'0',10);
   const s=parseInt(document.getElementById('s').value||'0',10);
+  const sc=document.getElementById('sc').value;
+  const ss=parseInt(document.getElementById('ss').value||'36',10);
   const out=document.getElementById('out'); out.textContent='运行中（编译+仿真）…';
   try{
     const r=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({adc_delay:d,reader_stall:s})});
+      body:JSON.stringify({adc_delay:d,reader_stall:s,scenario:sc,skew_stall:ss})});
     const j=await r.json();
     if(!r.ok){out.textContent='ERROR '+JSON.stringify(j,null,2);return;}
     const sm=j.summary;
@@ -113,12 +122,24 @@ def health() -> HealthResponse:
 @app.post("/api/run", tags=["simulation"])
 @app.post("/run", tags=["simulation"])
 def run_sample_api(req: SampleRunRequest) -> JSONResponse:
-    """Run the repository sample with the requested timing parameters.
+    """Run a repository sample with the requested timing parameters.
 
     Registered at both /api/run (canonical) and /run (short alias).
+
+    ``scenario`` selects the traffic pattern:
+      * ``sample`` (default): the canonical two-channel sample, two requests
+        per channel.  Old request/response bodies without ``scenario`` keep
+        working unchanged.
+      * ``skew_stall``: the optional skewed reader-stall corner.  The voltage
+        channel bursts four requests at the origin, the reader stays not-ready
+        for ``skew_stall`` cycles and then remains ready, and the current
+        channel issues one request at origin cycle +22.
     """
     try:
-        result = run_sample(req.adc_delay, req.reader_stall)
+        if req.scenario == "skew_stall":
+            result = run_skew(req.adc_delay, req.skew_stall)
+        else:
+            result = run_sample(req.adc_delay, req.reader_stall)
     except SimCompileError as exc:
         raise HTTPException(status_code=500, detail={
             "stage": "compile", "command": exc.cmd, "stderr": exc.stderr,
@@ -137,11 +158,19 @@ def run_sample_api(req: SampleRunRequest) -> JSONResponse:
 
 @app.get("/api/run", tags=["simulation"])
 @app.get("/run", tags=["simulation"])
-def run_sample_get(adc_delay: int = 4, reader_stall: int = 2) -> JSONResponse:
-    """GET convenience wrapper so the sample can be triggered from a browser/curl."""
-    if not (0 <= adc_delay <= 200 and 0 <= reader_stall <= 200):
+def run_sample_get(adc_delay: int = 4, reader_stall: int = 2,
+                   scenario: str = "sample", skew_stall: int = 36) -> JSONResponse:
+    """GET convenience wrapper so the samples can be triggered from a browser/curl."""
+    if not (0 <= adc_delay <= 200 and 0 <= reader_stall <= 200
+            and 0 <= skew_stall <= 200):
         raise HTTPException(status_code=422, detail="parameters must be within [0, 200]")
-    return run_sample_api(SampleRunRequest(adc_delay=adc_delay, reader_stall=reader_stall))
+    if scenario not in ("sample", "skew_stall"):
+        raise HTTPException(status_code=422,
+                            detail="scenario must be 'sample' or 'skew_stall'")
+    return run_sample_api(SampleRunRequest(
+        adc_delay=adc_delay, reader_stall=reader_stall,
+        scenario=scenario, skew_stall=skew_stall,
+    ))
 
 
 # Expose tool resolution for operational checks.
